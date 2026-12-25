@@ -1,0 +1,6 @@
+KAREN Website
+Version: 5.0
+Base: V4
+Scope: Responsive typography and complete UI design-system refinement
+Architecture: Static HTML/CSS/JavaScript
+Deployment target: Existing GitHub Pages repository, main branch, /(root)
