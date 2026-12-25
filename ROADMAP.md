@@ -1,13 +1,17 @@
 # ROADMAP — KAREN
 
-## V7.1.1 — Desktop Layout & Plain-Language Content Correction (current)
-- اصلاح مرکزچین‌شدن containerها در دسکتاپ و موبایل.
-- تنظیم عنوان Hero برای عرض دسکتاپ.
-- بازنویسی متن صفحه اصلی و صفحه استیکر با لحن مستقیم و بدون شعار.
-- بررسی خروجی زنده پس از انتشار.
+## V7.1 — One-Page Design Refinement & Responsive Optimization (current)
+- تکمیل مسیر اصلی تک‌صفحه‌ای، خوانایی، هدر، فرم، کنتراست و responsive.
+- آماده‌سازی Release Candidate و مستندسازی تست‌ها.
+
+## V7.1.1 — Owner Review & Production Verification
+- آپلود دستی نسخه V7.1 در GitHub Pages توسط مالک.
+- بررسی خروجی واقعی موبایل و دسکتاپ.
+- تأیید فرم، تماس، واتساپ و صفحه 404 روی Production.
+- ثبت Search Console و بررسی Sitemap پس از دسترسی مالک.
 
 ## V7.2 — Sticker Service Approval & Indexing
-- تأیید فنی و محتوایی صفحه استیکر توسط مالک.
+- تأیید فنی و محتوایی صفحه استیکر.
 - حذف `noindex` و افزودن URL به Sitemap فقط پس از تأیید مالک.
 - URL Inspection در Search Console.
 

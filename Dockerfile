@@ -6,14 +6,15 @@
 # - Hamravesh registry used in official Dockerfiles: hub.hamdocker.ir
 #   https://docs.hamravesh.com/products/darkube/darkube/first-app/
 #
-# Live nginx one-click page on 2026-12-25 did not list a static-site Dockerfile.
-# Search indexes still show an older recipe using hub.hamdocker.ir/nginx:1.22.0
-# and a project/ folder. This file keeps site files at repo root so ZIP upload
-# stays simple, and copies them into the nginx html directory documented in
-# Darkube Custom Config examples: /usr/share/nginx/html
-#
+# nginx.org on 2026-12-25 lists 1.30.x as the current stable line and 1.31.x as mainline.
+# nginx 1.22 is no longer a supported upstream line.
+# Registry check on 2026-12-25:
+# - hub.hamdocker.ir/nginx:1.22.0 exists
+# - hub.hamdocker.ir/nginx:1.30.9 returned "no such manifest"
+# - hub.hamdocker.ir/nginx:1.31.11 could not be verified (registry timeout)
+# This file therefore keeps the verified Hamravesh image name. Do not guess a newer tag.
 # If Darkube cannot pull this image, replace the FROM line with the nginx image
-# name shown in the Hamravesh console or current official docs. Do not guess.
+# name shown in the Hamravesh console or current official docs.
 
 FROM hub.hamdocker.ir/nginx:1.22.0
 

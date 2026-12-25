@@ -1,7 +1,7 @@
 KAREN Website
-Version: 7.2.1
-Release: Owner domain and Instagram applied; remaining lab tests
-Base: V7.2.0 production pass
+Version: 7.3
+Release: Content cleanup, CSS tokens, mobile prefix validation, SEO preview, Hamravesh cache/security
+Base: V7.2.1 owner domain and Instagram
 Status: READY FOR OWNER REVIEW
 Architecture: HTML5 + CSS3 + Vanilla JavaScript + Local Fonts
 Hosting target: Hamravesh Darkube via Hamgit + Dockerfile

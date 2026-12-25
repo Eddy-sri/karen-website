@@ -153,6 +153,38 @@
     return String(value == null ? '' : value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
   }
 
+  // ITU-T numbering plan for Iran, CRA communication of 24 Aug 2026.
+  // Mobile NSN prefixes: 900-905, 91, 920-923, 93, 990-994, 99510, 99550,
+  // 996, 9981, 9982, 99830-99832, 99888, 99900-99903, 9991, 99921,
+  // 99930-99934, 9995, 99969, 99977, 9998, 9999.
+  function isAllocatedIranianMobileNsn(nsn) {
+    if (!/^9\d{9}$/.test(nsn)) return false;
+    if (/^9(?:0[0-5]|1\d|2[0-3]|3\d|9[0-4]|96)/.test(nsn)) return true;
+    if (/^995(?:10|50)/.test(nsn)) return true;
+    if (/^99(?:81|82|888)/.test(nsn)) return true;
+    if (/^9983[0-2]/.test(nsn)) return true;
+    if (/^999(?:0[0-3]|1\d|21|3[0-4]|5\d|69|77|8\d|9\d)/.test(nsn)) return true;
+    return false;
+  }
+
+  function describeIranianMobileIssue(value) {
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return 'شماره موبایل را وارد کنید؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.';
+    const converted = toEnglishDigits(raw);
+    if (/[A-Za-z\u0600-\u06FF]/.test(converted)) return 'شماره موبایل فقط باید رقم باشد؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.';
+    let digits = converted.replace(/\D/g, '');
+    if (digits.startsWith('0098')) digits = digits.slice(4);
+    else if (digits.startsWith('98') && (digits.length === 12 || digits.length === 13)) digits = digits.slice(2);
+    if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
+    if (/^0(?:1[1-9]|2[1-9]|3[1-9]|4[1-9]|5[1-9]|6[1-9]|7[1-9]|8[1-9])/.test(digits) || /^0[1-8]/.test(digits)) {
+      return 'شماره ثابت پذیرفته نمی‌شود. شماره موبایل ایران را وارد کنید؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.';
+    }
+    if (/^09\d{9}$/.test(digits) && !isAllocatedIranianMobileNsn(digits.slice(1))) {
+      return 'پیش‌شماره این موبایل در طرح شماره‌گذاری ایران تخصیص داده نشده است.';
+    }
+    return 'شماره موبایل معتبر نیست؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.';
+  }
+
   function normalizeIranianMobile(value) {
     const raw = String(value == null ? '' : value).trim();
     if (!raw) return null;
@@ -166,6 +198,7 @@
     else if (digits.startsWith('98') && (digits.length === 12 || digits.length === 13)) digits = digits.slice(2);
     if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
     if (!/^09\d{9}$/.test(digits)) return null;
+    if (!isAllocatedIranianMobileNsn(digits.slice(1))) return null;
     return {
       national: digits,
       international: `+98${digits.slice(1)}`,
@@ -367,8 +400,9 @@
       setInlineFieldError(quoteName, 'name-error', nameValue.length >= 2 ? '' : 'نام را با حداقل دو حرف وارد کنید.');
     }
     if (quotePhone) {
-      quotePhone.setCustomValidity(normalizedPhone ? '' : 'شماره موبایل را به‌صورت معتبر وارد کنید؛ مانند ۰۹۱۲۳۴۵۶۷۸۹.');
-      setInlineFieldError(quotePhone, 'phone-error', normalizedPhone ? '' : 'شماره موبایل معتبر نیست؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.');
+      const phoneIssue = normalizedPhone ? '' : describeIranianMobileIssue(quotePhone && quotePhone.value);
+      quotePhone.setCustomValidity(phoneIssue);
+      setInlineFieldError(quotePhone, 'phone-error', phoneIssue);
     }
     if (serviceSelect) {
       serviceSelect.setCustomValidity(service ? '' : 'لطفاً خدمت موردنظر را انتخاب کنید یا «هنوز مطمئن نیستم» را بزنید.');

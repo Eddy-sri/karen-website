@@ -19,6 +19,16 @@
 ## Data source
 All project content is maintained in `assets/data/portfolio.js`. The portfolio folder contains images only.
 
+## V7.3 — Social preview for homepage
+
+- File: `assets/og-karen-1200.jpg`
+- Dimensions: 1200 × 630 px
+- Format: JPEG, locally stored
+- Purpose: Open Graph and Twitter preview for `https://karensticker.ir/`
+- Content: real KAREN logo plus factual service text. Not a photograph of a completed project.
+- The previous `assets/og-karen.jpg` remains in the project as the older 600 × 600 brand square and is no longer referenced by homepage metadata.
+- Facebook sharing docs recommend at least 1200 × 630. Google Discover prefers images at least 1200 px wide; a logo-only preview is weaker than a representative image. No real project photo exists, so this brand card is the honest substitute.
+
 ## V7.0 — Social preview for sticker service
 
 - File: `assets/og-sticker-service.jpg`

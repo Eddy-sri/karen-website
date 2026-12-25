@@ -8,7 +8,7 @@
 .service-page-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);align-items:center;gap:clamp(34px,6vw,82px)}
 .service-page-hero-copy h1{max-width:760px;font-size:clamp(38px,5vw,66px);line-height:1.5;margin:0 0 20px}
 .service-page-hero-copy h1 em{font-style:normal;color:#ff8792}
-.service-section-heading h2 em,.service-benefit-heading h2 em,.service-price-grid h2 em,.service-faq-grid h2 em,.service-related-inner h2 em{font-style:normal;color:var(--color-brand-dark)}
+.service-detail-page h2 em,.service-section-heading h2 em,.service-benefit-heading h2 em,.service-price-grid h2 em,.service-faq-grid h2 em,.service-related-inner h2 em,.service-limitations-grid h2 em{font-style:normal;color:var(--color-brand-dark)}
 .service-material-grid h2 em,.service-preparation-grid h2 em{font-style:normal;color:#ff8792}
 .service-page-lead{max-width:650px;color:#d4d5d9;font-size:17px;line-height:2.15;margin:0 0 26px}
 .service-page-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -59,7 +59,7 @@
 .service-benefit-heading>p:not(.eyebrow){max-width:440px;margin-top:18px;color:var(--color-text-muted);font-size:14px;line-height:2.1}
 .service-benefit-list{display:grid;gap:0}
 .service-benefit-list article{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--color-line)}
-.service-benefit-list article>span{color:var(--color-brand);font:700 12px Arial,sans-serif;padding-top:5px}
+.service-benefit-list article>span{color:var(--color-brand-dark);font:700 12px Arial,sans-serif;padding-top:5px}
 .service-benefit-list h3{margin:0 0 6px;font-size:19px}
 .service-benefit-list p{margin:0;color:var(--color-text-muted);font-size:14px;line-height:2}
 .service-price-section{padding-block:clamp(58px,7vw,88px);background:#efede7}

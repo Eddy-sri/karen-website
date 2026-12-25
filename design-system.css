@@ -90,6 +90,22 @@
   --field-height: 3.25rem;
   --button-height: 3rem;
   --touch-target: 2.75rem;
+
+  /* Contrast-safe action colors used on light surfaces */
+  --color-brand-action: #c91d31;
+  --color-brand-action-dark: #a91528;
+
+  /* Legacy aliases kept so older layout rules resolve to the same tokens */
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --paper: var(--color-paper);
+  --paper-deep: var(--color-paper-deep);
+  --orange: var(--color-brand-action);
+  --orange-dark: var(--color-brand-action-dark);
+  --muted: var(--color-text-muted);
+  --line: var(--color-line);
+  --white: var(--color-white);
+  --radius: var(--radius-lg);
 }
 
 html {
@@ -578,15 +594,14 @@ textarea:disabled { opacity: 0.55; cursor: not-allowed; }
 }
 
 /* V7.1 — contrast-safe brand application without legacy override chains. */
-:root {
-  --orange: #c91d31;
-  --orange-dark: #a91528;
-  --muted: #5e626b;
-}
 .eyebrow { color: var(--color-brand-dark); }
 .hero .eyebrow,
 .process-section .eyebrow,
-.story-section .eyebrow { color: #ff8792; }
+.story-section .eyebrow,
+.service-page-hero .eyebrow,
+.service-page-dark-section .eyebrow,
+.service-preparation-section .eyebrow,
+.service-page-final-cta .eyebrow { color: #ff8792; }
 .header-cta,
 .button-primary {
   background: linear-gradient(135deg, #c91d31 0%, #a91528 100%);
@@ -917,6 +932,53 @@ html, body { max-width: 100%; }
 .error-page-phone { margin: 0; }
 .error-page-phone a { color: var(--color-brand-dark); font-weight: 700; }
 .hero-art, .service-page-hero-visual, .story-art { max-width: 100%; }
+
+/* V7.3 — shared control sizes and row alignment without changing the brand look. */
+.header-cta,
+.quote-actions .button,
+.service-page-actions .button,
+.mobile-contact-bar a {
+  min-height: var(--button-height);
+}
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 520px) {
+  .header-cta { display: none; }
+}
+.service-grid,
+.portfolio-grid,
+.process-grid,
+.service-application-grid,
+.service-process-list {
+  align-items: stretch;
+}
+.service-card,
+.portfolio-card,
+.process-step,
+.service-application-card,
+.service-process-list li {
+  height: 100%;
+}
+.quote-required-grid,
+.quote-field-grid,
+.quote-choice-grid {
+  align-items: start;
+}
+.contact-direct a,
+.hero-call-link,
+.service-page-phone {
+  min-height: var(--touch-target);
+}
+.footer-main,
+.footer-bottom,
+.header-inner,
+.intro-inner {
+  min-width: 0;
+}
+img, svg, video { max-width: 100%; height: auto; }
 @media (max-width: 700px) {
   .hero-copy h1 { max-width: none; }
   .container { margin-inline: auto; }
