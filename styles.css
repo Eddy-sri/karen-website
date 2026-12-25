@@ -311,3 +311,7 @@ h1 em,h2 em{color:#ff5969}
   .section-heading h2,.approach-heading h2,.portfolio-inner h2,.faq-grid h2,.contact-copy h2,.story-copy h2{font-size:35px}
   .hero-call-link{font-size:10px}
 }
+
+
+/* V7.1.1 — center the shared content frame on every viewport. */
+.container { margin-inline: auto; }

@@ -866,3 +866,13 @@ small { font-size: var(--text-xs); line-height: 1.8; }
   .main-nav a { display: flex; min-height: 48px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
   .main-nav a:last-child { border-bottom: 0; }
 }
+
+
+/* V7.1.1 — desktop alignment and readable hero width. */
+.container { margin-inline: auto; }
+@media (min-width: 1001px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-copy { min-width: 0; max-width: 36rem; }
+  .hero-copy h1 { max-width: 100%; font-size: clamp(2.5rem, 3.4vw, 3.75rem); line-height: 1.35; }
+  .hero-lead { max-width: 38rem; }
+}
