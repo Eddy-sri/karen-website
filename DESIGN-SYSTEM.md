@@ -1,31 +1,63 @@
-# DESIGN SYSTEM — KAREN V6.1
+# DESIGN SYSTEM — KAREN V7.1
 
-## Brand tokens (preserved)
+## هویت ثابت
+
 - Charcoal: `#191B20`
-- Red: `#E32B3D`
-- Cream: `#FAF8F3`
-- Font: local Noto Sans Arabic family
-- Direction: RTL / Persian
+- Brand Red: `#E32B3D`
+- Warm Cream: `#FAF8F3`
+- Local font: Noto Sans Arabic
+- Persian / RTL
 
-## Portfolio components
-- Project card: image-led, 4:3 crop, title, optional service label and optional description.
-- Filters: pill buttons; only shown when there are at least 4 valid projects and at least 2 service categories.
-- Project detail: responsive two-column desktop / single-column mobile.
-- Lightbox: dark surface, visible previous/next/close controls, keyboard and touch support.
-- Before/after: overlay slider, only rendered when both local images exist.
-- Empty portfolio: section and navigation are hidden until at least one approved project image loads.
+رنگ اصلی برند تغییر نکرده است. برای متن‌های کوچک روی پس‌زمینه روشن، رنگ کاربردی تیره‌تر `#C91D31` استفاده می‌شود تا کنتراست WCAG AA حفظ شود. روی سطوح تیره از accent روشن `#FF5969` یا `#FF8792` استفاده می‌شود.
 
-## Accessibility
-- Native `<dialog>` where supported.
-- Buttons have Persian accessible names.
-- Keyboard: Escape closes native dialog; ArrowLeft/ArrowRight change Lightbox image.
-- Range slider has an accessible label.
-- Focus-visible outlines use brand red.
-- Images require alt text or fall back to the project title.
+## توکن‌های کاربردی
 
-## Image rules
-- Local-only paths under `assets/portfolio/`.
-- Prefer AVIF with WebP fallback.
-- Provide width/height to reserve layout space.
-- Card images lazy-load; detail cover loads eagerly only after the user opens a project.
-- Do not use portfolio images as proof unless the project is real and permission/privacy checks are complete.
+- متن اصلی: `#20232A`
+- متن ثانویه: `#5E626B`
+- متن کم‌رنگ/placeholder: `#6B6F78`
+- Border و کنترل فرم: `#858991`
+- Focus ring: قرمز برند با outline سه‌پیکسلی
+- Error: `#A91528`
+- Success: سبز تیره با کنتراست مناسب
+
+## تایپوگرافی
+
+- H1: اندازه سیال با `clamp()`، بدون شکستن نامناسب عنوان در موبایل.
+- H2: سلسله‌مراتب مشخص و accent متناسب با سطح روشن/تیره.
+- H3: تیتر کارت و مراحل.
+- Body: حدود 16px در فرم و متن‌های اصلی.
+- Labels: حداقل 14px.
+- Helper / captions: حدود 12–13px با کنتراست تقویت‌شده.
+- Input text: حداقل 16px برای جلوگیری از zoom خودکار مرورگر موبایل.
+
+## فاصله و شکل
+
+- مقیاس پایه 4/8px.
+- فواصل اصلی: 8، 12، 16، 24، 32، 40، 48، 64، 80، 96px.
+- Border radius محدود و هماهنگ؛ کارت‌ها و فیلدها از یک منطق استفاده می‌کنند.
+- سایه‌ها ظریف و فقط برای تفکیک سطح.
+
+## تعامل و اندازه هدف
+
+- منوی موبایل، دکمه‌ها، فیلدها و CTAها حداقل هدف لمسی حدود 44×44px دارند.
+- هدر CTA در عرض‌های ≤520px مخفی می‌شود؛ نوار تماس موبایل باقی می‌ماند.
+- در عرض‌های 701–740px منوی افشایی استفاده می‌شود تا لینک‌های دسکتاپ فشرده نشوند.
+- نوار تماس ثابت هنگام فوکوس فرم پنهان می‌شود و Safe Area را رعایت می‌کند.
+- Focus visible، `aria-expanded`، `aria-current` و وضعیت خطاهای فرم حفظ می‌شوند.
+
+## Responsive layout
+
+- Hero: دو ستون دسکتاپ، یک ستون موبایل.
+- Services: سه ستون دسکتاپ، یک ستون در موبایل باریک.
+- Work process: چهار ستون دسکتاپ، دو ستون در تبلت، یک ستون در موبایل باریک.
+- Story / Approach / FAQ / Contact: دو ستون دسکتاپ، یک ستون موبایل.
+- عرض محتوا روی نمایشگرهای بزرگ محدود می‌شود.
+
+## فایل‌ها
+
+- `styles.css`: پایه و ساختار/ظاهر اصلی صفحه.
+- `design-system.css`: توکن‌ها، تایپوگرافی، فرم، دسترس‌پذیری و refinement.
+- `portfolio.css`: اجزای Portfolio که تا زمان وجود پروژه واقعی مخفی هستند.
+- `service-pages.css`: فقط صفحه جزئیات استیکر؛ در صفحه اصلی بارگذاری نمی‌شود.
+
+در V7.1 بلوک قدیمی V4 و لایه‌های قدیمی V1/V2 از `styles.css` حذف شدند. فایل Override جدیدی برای پوشاندن مشکل ساخته نشده است.

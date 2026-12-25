@@ -1,60 +1,80 @@
-# TEST REPORT — KAREN V7.0 Preview
+# TEST REPORT — KAREN V7.1 Release Candidate
 
-**Scope:** Technical SEO research, first service page (sticker print coordination + installation), GitHub Pages subpath simulation.
+## نتیجه کلی
 
-## Static test results
+- Chromium rendering و interaction tests: PASS در محیط self-contained `page.set_content` با کد واقعی و دارایی‌های محلی.
+- Responsive widths: 28/28 PASS، بدون اسکرول افقی و بدون هم‌پوشانی هدر.
+- Static HTML/CSS/JS/path checks: PASS.
+- Local HTTP Project Site subpath simulation: PASS؛ 22 مسیر کلیدی HTTP 200.
+- Live Production / Lighthouse / axe / Firefox / WebKit: NOT TESTED یا BLOCKED.
 
-| Test | Status | Evidence |
+## Static checks
+
+| مورد | وضعیت | مدرک |
 |---|---|---|
-| Node syntax script.js | **PASSED** | node --check exit 0 |
-| Node syntax config.js | **PASSED** | node --check exit 0 |
-| Node syntax assets/data/portfolio.js | **PASSED** | node --check exit 0 |
-| HTML structure index.html | **PASSED** | title=کارن / طراحی، هماهنگی تولید و نصب در تهران; h1=1; duplicate IDs=[]; missing anchors=[] |
-| HTML structure services/sticker-printing-installation/index.html | **PASSED** | title=چاپ و نصب استیکر در تهران / اجرای ویترین و شیشه / کارن; h1=1; duplicate IDs=[]; missing anchors=[] |
-| HTML structure 404.html | **PASSED** | title=صفحه پیدا نشد / کارن; h1=1; duplicate IDs=[]; missing anchors=[] |
-| CSS parse styles.css | **PASSED** | 404 top-level nodes; 0 parse errors |
-| CSS parse design-system.css | **PASSED** | 185 top-level nodes; 0 parse errors |
-| CSS parse portfolio.css | **PASSED** | 72 top-level nodes; 0 parse errors |
-| CSS parse service-pages.css | **PASSED** | 112 top-level nodes; 0 parse errors |
-| JSON-LD parse | **PASSED** | ['Service', 'BreadcrumbList'] |
-| Service metadata/canonical/OG gate | **PASSED** | canonical=https://eddy-sri.github.io/karen-website/services/sticker-printing-installation/; robots=noindex,follow,max-image-preview:large; description chars=147 |
-| Sitemap XML and noindex exclusion | **PASSED** | ['https://eddy-sri.github.io/karen-website/'] |
-| Local HTML paths index.html | **PASSED** | [] |
-| Local HTML paths services/sticker-printing-installation/index.html | **PASSED** | [] |
-| CSS asset/font URLs | **PASSED** | [] |
-| Service CTA URL and query preselect | **PASSED** | https://eddy-sri.github.io/karen-website/?service=%D8%A7%D8%B3%D8%AA%DB%8C%DA%A9%D8%B1#contact; parsed service=استیکر |
-| No fabricated LocalBusiness schema | **PASSED** | No public physical address was supplied; Service and Organization are used. |
-| Local OG image | **PASSED** | (1200, 630); 61330 bytes |
-| Responsive breakpoints | **PASSED** | 700px and 900px breakpoints present |
-| No new storage/backend behavior | **PASSED** | Existing client-only form architecture retained |
+| JavaScript syntax: `script.js` | PASS | `node --check` exit 0 |
+| JavaScript syntax: `config.js` | PASS | `node --check` exit 0 |
+| JavaScript syntax: `assets/data/portfolio.js` | PASS | `node --check` exit 0 |
+| HTML parse diagnostics | PASS | parser error log خالی |
+| Duplicate IDs | PASS | `[]` |
+| Broken internal anchors | PASS | `[]` |
+| CSS syntax | PASS | tinycss2؛ 0 parse errors در فایل‌های CSS |
+| Local asset references | PASS | مسیر گم‌شده در HTML/CSS صفحه اصلی پیدا نشد |
+| External script tags | PASS | هیچ اسکریپت خارجی در صفحه اصلی نیست |
+| Persistent storage APIs | PASS | localStorage/sessionStorage/cookie/IndexedDB در کد فرم وجود ندارد |
+| Canonical / OG / Sitemap | PASS | مسیرهای absolute حفظ شده‌اند |
+| Service page indexing gate | PASS | noindex,follow و خارج از Sitemap |
 
-## Tests not completed
+## Browser tests
 
-- **Production HTTP status:** NOT TESTED. Network DNS resolution to `eddy-sri.github.io` was unavailable in the build environment.
-- **Live Google crawl/indexing:** NOT TESTED. Search Console access was not provided.
-- **Browser visual/interaction tests:** NOT TESTED. No usable browser runtime was available in this build.
-- **Lighthouse / Core Web Vitals:** NOT TESTED.
-- **Google Rich Results Test / Schema Markup Validator:** NOT TESTED online; JSON-LD syntax was parsed locally only.
-- **Actual social platform preview fetch:** NOT TESTED. OG image exists locally and metadata is absolute, but external fetch must be checked after deployment.
+جزئیات شناسه‌دار در `QA-TEST-REPORT.md` و گزارش عرض‌ها در `RESPONSIVE-TEST-REPORT.md` است.
 
-## GitHub Pages Project Site path simulation
+- Console errors: 0 در اجرای self-contained Chromium.
+- Failed requests: 0 در همان اجرا.
+- Local font check: PASS.
+- Reduced Motion: PASS.
+- Copy: Clipboard API با stub کنترل‌شده PASS؛ fallback جداگانه NOT TESTED.
+- WhatsApp: URL صحیح ساخته شد؛ اپ واقعی باز نشد و هیچ پیام واقعی ارسال نشد.
 
-The full project was copied into a directory named `karen-website` and served from its parent to simulate the `/karen-website/` base path. Local HTTP requests returned **200** for:
+## Project Site subpath simulation
+
+پروژه در پوشه‌ای به نام `karen-website` زیر یک ریشه HTTP محلی قرار گرفت. `curl` برای این مسیرها HTTP 200 دریافت کرد:
 
 - `/karen-website/`
-- `/karen-website/services/sticker-printing-installation/`
+- `/karen-website/styles.css`
+- `/karen-website/design-system.css`
+- `/karen-website/portfolio.css`
 - `/karen-website/service-pages.css`
-- `/karen-website/assets/og-sticker-service.jpg`
+- `/karen-website/script.js`
+- `/karen-website/config.js`
 - `/karen-website/assets/fonts/noto-sans-arabic-400.woff2`
+- `/karen-website/assets/fonts/noto-sans-arabic-500.woff2`
+- `/karen-website/assets/fonts/noto-sans-arabic-600.woff2`
+- `/karen-website/assets/fonts/noto-sans-arabic-700.woff2`
+- `/karen-website/assets/optimized-karen-mark.webp`
+- `/karen-website/assets/optimized-karen-brand.webp`
+- `/karen-website/assets/favicon.svg`
+- `/karen-website/assets/apple-touch-icon.png`
+- `/karen-website/assets/og-karen.jpg`
+- `/karen-website/services/sticker-printing-installation/`
+- `/karen-website/services/sticker-printing-installation/index.html`
+- `/karen-website/services/sticker-printing-installation/../../styles.css`
+- `/karen-website/services/sticker-printing-installation/../../service-pages.css`
+- `/karen-website/sitemap.xml`
+- `/karen-website/404.html`
 
-This validates static route and asset path resolution in the local simulation; it does not prove the deployed GitHub Pages server is currently serving the new commit.
+تلاش برای ناوبری مستقیم Chromium به HTTP محلی با `ERR_BLOCKED_BY_ADMINISTRATOR` مسدود شد. بنابراین شبیه‌سازی HTTP با curl و رندر/تعامل مرورگر با `set_content` انجام شده‌اند؛ این‌ها اثبات انتشار Production نیستند.
 
-## SEO publication gate
+## تست‌های انجام‌نشده
 
-The service page has `noindex,follow` and is intentionally absent from `sitemap.xml`. This is deliberate until the business owner confirms material types, surface compatibility, design/file preparation, removal of old stickers, site visit/measurement, service coverage and installation constraints. After approval, remove `noindex`, add the absolute canonical URL to the sitemap, deploy, and inspect the URL in Search Console.
+- GitHub Pages Production status و DNS واقعی.
+- Lighthouse / Core Web Vitals میدانی.
+- axe-core و screen reader واقعی.
+- Firefox و WebKit.
+- Zoom واقعی 200% و Large Text Settings.
+- صفحه‌کلید مجازی واقعی موبایل.
+- Clipboard fallback در نبود Clipboard API.
+- بازشدن اپ واقعی WhatsApp و ارسال دستی توسط کاربر.
+- Search Console و ایندکس واقعی گوگل.
 
-## Release assessment
-
-**Static package checks: PASSED.**  
-**Production/browser/search performance: NOT TESTED.**  
-**Page indexing: intentionally blocked pending owner approval.**
+**Release assessment: RELEASE CANDIDATE** تا زمان انتشار و بررسی دستی مالک.

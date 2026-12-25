@@ -1,19 +1,17 @@
-# Content Guide — KAREN V6.1
+# Content Guide — KAREN V7.1
 
-- Use concise Persian descriptions based on work that was actually completed.
-- Do not claim ownership of a print shop, factory or equipment not owned by KAREN. Printing is coordinated with partner print shops; installation/execution is performed by KAREN.
-- Do not invent project counts, client names, testimonials, dates, locations or guarantees.
-- Public project location should be a broad area only and only when permitted.
-- Only show service, materials, location and execution details when verified data exists.
-- Project entries must pass the real-project, permission and privacy flags before they can render.
-- Generated visuals may support brand/service explanation but must not be inserted as completed portfolio projects.
+- از متن کوتاه، دقیق و انسانی استفاده کنید؛ از شعارهای کلیشه‌ای و ادعاهای بزرگ خودداری کنید.
+- کارن یک کسب‌وکار مستقل و خانوادگی است؛ داستان پدر و پسر باید واقعی و محترمانه بماند.
+- چاپ سفارش‌ها با چاپخانه‌های همکار هماهنگ می‌شود؛ نصب و اجرا توسط کارن انجام می‌شود.
+- مالکیت چاپخانه، کارخانه، دستگاه چاپ یا کارگاه متعلق به کارن را ادعا نکنید.
+- تعداد پروژه، مشتری، سابقه عددی، رضایت‌نامه، لوگوی مشتری، قیمت قطعی، تخفیف، ضمانت یا زمان تحویل تضمینی نسازید.
+- نوع متریال، چسب، لمینت، مقاومت، ماندگاری، محدودیت سطح و روش نصب باید با مالک/چاپخانه همکار fact-check شوند.
+- محدوده جغرافیایی فقط در حدی منتشر شود که مالک تأیید کرده است.
+- تصاویر پروژه فقط با اجازه انتشار و پس از حذف پلاک، شماره، نشانی و اطلاعات خصوصی استفاده شوند.
+- تصاویر تولیدشده یا مفهومی برای معرفی خدمت و فضاسازی برند هستند؛ آن‌ها را نمونه‌کار واقعی معرفی نکنید.
+- تا زمان وجود پروژه واقعی و دارای مجوز، Portfolio و لینک منو مخفی بمانند.
+- صفحه استیکر تا تأیید مالک `noindex,follow` می‌ماند.
 
+## لحن
 
-## V7.0 — Service page content rules
-
-- توضیح دهید چاپ سفارش با چاپخانه‌های همکار انجام می‌شود و نصب توسط کارن انجام می‌گیرد.
-- از ادعای مالکیت چاپخانه، دستگاه یا کارگاه خودداری کنید.
-- متریال، نوع چسب، لمینت، مقاومت، ماندگاری، قیمت، زمان تحویل و محدودیت‌های فنی باید با مالک/چاپخانه همکار fact-check شوند.
-- صفحه خدمت باید فقط بعد از تأیید صاحب کسب‌وکار از noindex خارج شود.
-- برای هر شهر/محله صفحه تکراری نسازید.
-- برای نمونه‌کار از تصویر واقعی و دارای مجوز انتشار استفاده کنید؛ تصاویر مفهومی را نمونه‌کار معرفی نکنید.
+حرفه‌ای، انسانی، صمیمی، مستقیم، مسئولیت‌پذیر و بدون اغراق.

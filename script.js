@@ -38,6 +38,22 @@
   }
 
   if (menuButton && nav) {
+    const sectionLinks = $$('a[href^="#"]', nav).map((link) => ({ link, section: $(link.getAttribute('href')) }))
+      .filter((item) => item.section && !item.section.hidden);
+
+    if ('IntersectionObserver' in window && sectionLinks.length) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        sectionLinks.forEach(({ link, section }) => {
+          if (section === current.target) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-24% 0px -64% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+      sectionLinks.forEach(({ section }) => sectionObserver.observe(section));
+    }
+
     menuButton.addEventListener('click', () => {
       const open = menuButton.getAttribute('aria-expanded') !== 'true';
       setMenuOpen(open);
@@ -90,6 +106,12 @@
     message: $('#customer-message')
   };
 
+  const optionalValidationFields = [
+    { field: quoteFields.width, errorId: 'width-error', message: 'عرض را به‌صورت عدد مثبت وارد کنید.' },
+    { field: quoteFields.height, errorId: 'height-error', message: 'ارتفاع را به‌صورت عدد مثبت وارد کنید.' },
+    { field: quoteFields.quantity, errorId: 'quantity-error', message: 'تعداد باید یک عدد صحیح مثبت باشد.' }
+  ];
+
   const numeralMap = {
     '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
     '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
@@ -106,7 +128,10 @@
   }
 
   function normalizeIranianMobile(value) {
-    let digits = toEnglishDigits(value).replace(/\D/g, '');
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw || !/^\+?[\d۰-۹٠-٩\s().-]+$/.test(raw)) return null;
+    let digits = toEnglishDigits(raw).replace(/[\s().+-]/g, '');
+    if (raw.startsWith('+') && digits.startsWith('00')) return null;
     if (digits.startsWith('0098')) digits = digits.slice(4);
     else if (digits.startsWith('98')) digits = digits.slice(2);
     if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
@@ -116,6 +141,12 @@
       international: `+98${digits.slice(1)}`,
       whatsapp: `98${digits.slice(1)}`
     };
+  }
+
+  function formatIranianMobileDisplay(phone) {
+    if (!phone || !phone.national) return '—';
+    const national = phone.national;
+    return toPersianDigits(`${national.slice(0, 4)} ${national.slice(4, 7)} ${national.slice(7)}`);
   }
 
   function cleanLine(value) {
@@ -130,10 +161,26 @@
 
   function readNumber(input) {
     if (!input) return null;
-    const raw = toEnglishDigits(input.value).replace(/[٫،,]/g, '.').replace(/\s/g, '');
+    const raw = toEnglishDigits(input.value).trim().replace(/[٫,]/g, '.');
     if (!raw) return null;
+    // Deliberately accept decimal notation only; exponent and hexadecimal forms are not measurements.
+    if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)) return null;
     const value = Number(raw);
     return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  function readQuantity(input) {
+    if (!input) return null;
+    const raw = toEnglishDigits(input.value).trim();
+    if (!raw) return null;
+    if (!/^\d+$/.test(raw)) return null;
+    const value = Number(raw);
+    return Number.isSafeInteger(value) && value >= 1 ? value : null;
+  }
+
+  function formatPersianMeasurement(value) {
+    const formatted = Number.isInteger(value) ? String(value) : String(value).replace('.', '٫');
+    return toPersianDigits(formatted);
   }
 
   function getService() {
@@ -152,6 +199,7 @@
     const locationField = $('#quote-location-field');
     const installField = $('#quote-install-field');
     const designField = $('#quote-design-field');
+    const choiceFields = $('.quote-choice-grid');
     const unsureNote = $('#quote-unsure-note');
 
     if (sizeFields) sizeFields.hidden = unsure || !hasService;
@@ -159,7 +207,9 @@
     if (locationField) locationField.hidden = !hasService;
     if (installField) installField.hidden = unsure || !hasService;
     if (designField) designField.hidden = unsure || !hasService;
+    if (choiceFields) choiceFields.hidden = unsure || !hasService;
     if (unsureNote) unsureNote.hidden = !unsure;
+    if (unsure || !hasService) clearOptionalFieldErrors();
 
     const hints = {
       'پلکسی': 'برای پلکسی، ابعاد تقریبی، تعداد و نیاز به نصب به بررسی سفارش کمک می‌کند.',
@@ -184,7 +234,7 @@
     const lines = [
       'سلام، برای استعلام قیمت از کارن پیام می‌دهم.',
       `نام: ${name || '—'}`,
-      `شماره تماس: ${phone ? phone.international : cleanLine(quotePhone && quotePhone.value) || '—'}`,
+      `شماره تماس: ${phone ? formatIranianMobileDisplay(phone) : cleanLine(quotePhone && quotePhone.value) || '—'}`,
       `خدمت موردنظر: ${service || 'هنوز انتخاب نشده'}`
     ];
 
@@ -194,13 +244,13 @@
       const unit = quoteFields.unit ? quoteFields.unit.value : 'سانتی‌متر';
       if (width || height) {
         const dimensionParts = [];
-        if (width) dimensionParts.push(`عرض ${toPersianDigits(width)} ${unit}`);
-        if (height) dimensionParts.push(`ارتفاع ${toPersianDigits(height)} ${unit}`);
+        if (width) dimensionParts.push(`عرض ${formatPersianMeasurement(width)} ${unit}`);
+        if (height) dimensionParts.push(`ارتفاع ${formatPersianMeasurement(height)} ${unit}`);
         lines.push(`ابعاد تقریبی: ${dimensionParts.join('، ')}`);
       }
 
-      const quantity = quoteFields.quantity ? Number(toEnglishDigits(quoteFields.quantity.value)) : NaN;
-      if (Number.isInteger(quantity) && quantity > 0) lines.push(`تعداد: ${toPersianDigits(quantity)}`);
+      const quantity = readQuantity(quoteFields.quantity);
+      if (quantity !== null) lines.push(`تعداد: ${toPersianDigits(quantity)}`);
 
       if (quoteFields.installation && quoteFields.installation.value) {
         lines.push(`نیاز به نصب: ${quoteFields.installation.value}`);
@@ -229,6 +279,31 @@
     }
   }
 
+  function clearOptionalFieldErrors() {
+    optionalValidationFields.forEach(({ field, errorId }) => {
+      if (!field) return;
+      field.setCustomValidity('');
+      setInlineFieldError(field, errorId, '');
+    });
+  }
+
+  function validateOptionalField(field, errorId, message) {
+    if (!field) return true;
+    const raw = toEnglishDigits(field.value).trim();
+    const valid = !raw || (field === quoteFields.quantity ? readQuantity(field) !== null : readNumber(field) !== null);
+    field.setCustomValidity(valid ? '' : message);
+    setInlineFieldError(field, errorId, valid ? '' : message);
+    return valid;
+  }
+
+  function areOptionalFieldsValid() {
+    if (!getService() || getService() === 'هنوز مطمئن نیستم') return true;
+    return optionalValidationFields.every(({ field }) => {
+      if (!field || !String(field.value || '').trim()) return true;
+      return field === quoteFields.quantity ? readQuantity(field) !== null : readNumber(field) !== null;
+    });
+  }
+
   function isQuoteValid(showMessage = true) {
     if (!quoteForm) return false;
     const nameValue = cleanLine(quoteName && quoteName.value);
@@ -250,41 +325,28 @@
 
     let optionalFieldsValid = true;
     if (service && service !== 'هنوز مطمئن نیستم') {
-      [quoteFields.width, quoteFields.height].filter(Boolean).forEach((field) => {
-        const raw = toEnglishDigits(field.value).replace(/[٫،,]/g, '.').replace(/\s/g, '');
-        const validDimension = !raw || (readNumber(field) !== null);
-        field.setCustomValidity(validDimension ? '' : 'ابعاد را به‌صورت یک عدد مثبت وارد کنید.');
-        if (validDimension) field.removeAttribute('aria-invalid');
-        else {
-          field.setAttribute('aria-invalid', 'true');
-          optionalFieldsValid = false;
-        }
+      optionalValidationFields.forEach(({ field, errorId, message }) => {
+        if (field && !validateOptionalField(field, errorId, message)) optionalFieldsValid = false;
       });
-      if (quoteFields.quantity) {
-        const quantityValue = quoteFields.quantity.value;
-        const validQuantity = !quantityValue || (
-          Number.isInteger(Number(toEnglishDigits(quantityValue))) &&
-          Number(toEnglishDigits(quantityValue)) >= 1 &&
-          Number(toEnglishDigits(quantityValue)) <= 100000
-        );
-        quoteFields.quantity.setCustomValidity(validQuantity ? '' : 'تعداد باید یک عدد صحیح بین ۱ تا ۱۰۰۰۰۰ باشد.');
-        if (validQuantity) quoteFields.quantity.removeAttribute('aria-invalid');
-        else {
-          quoteFields.quantity.setAttribute('aria-invalid', 'true');
-          optionalFieldsValid = false;
-        }
-      }
+    } else {
+      clearOptionalFieldErrors();
     }
 
     const valid = nameValue.length >= 2 && !!normalizedPhone && !!service && optionalFieldsValid;
     if (!valid && showMessage) {
       setQuoteStatus(
         optionalFieldsValid
-          ? 'برای آماده‌کردن متن سفارش، نام، شماره موبایل معتبر و نوع خدمت را تکمیل کنید.'
+          ? 'برای آماده‌کردن متن درخواست، نام، شماره موبایل معتبر و نوع خدمت را تکمیل کنید.'
           : 'لطفاً مقدار ابعاد یا تعداد را بررسی کنید.',
         'error'
       );
-      quoteForm.reportValidity();
+      const firstInvalid = [quoteName, quotePhone, serviceSelect, ...optionalValidationFields.map(({ field }) => field)]
+        .find((field) => field && field.getAttribute('aria-invalid') === 'true' && !field.closest('[hidden]'));
+      if (firstInvalid) {
+        const closedDetails = firstInvalid.closest('details:not([open])');
+        if (closedDetails) closedDetails.open = true;
+        firstInvalid.focus();
+      }
     }
     return valid;
   }
@@ -293,7 +355,7 @@
     if (!quoteForm || !quotePreviewText || !serviceSelect) return;
     if (!getService()) {
       quotePreviewText.textContent = 'پس از انتخاب خدمت، پیش‌نمایش پیام اینجا نمایش داده می‌شود.';
-      if (whatsappSendLink) whatsappSendLink.setAttribute('aria-disabled', 'true');
+      if (whatsappSendLink) { whatsappSendLink.removeAttribute('aria-disabled'); whatsappSendLink.href = '#quote-form'; }
       if (copyQuoteButton) copyQuoteButton.disabled = true;
       return;
     }
@@ -302,11 +364,12 @@
     quotePreviewText.textContent = message;
     const valid = cleanLine(quoteName && quoteName.value).length >= 2 &&
       !!normalizeIranianMobile(quotePhone && quotePhone.value) &&
-      !!getService();
+      !!getService() && areOptionalFieldsValid();
 
+    if (valid && quoteStatus && quoteStatus.dataset.state === 'error') setQuoteStatus('', 'info');
     if (copyQuoteButton) copyQuoteButton.disabled = !valid;
     if (whatsappSendLink) {
-      whatsappSendLink.setAttribute('aria-disabled', String(!valid));
+      whatsappSendLink.removeAttribute('aria-disabled');
       whatsappSendLink.href = valid
         ? `https://wa.me/${encodeURIComponent(whatsappNumber)}?text=${encodeURIComponent(message)}`
         : '#quote-form';
@@ -333,6 +396,22 @@
       quoteFields.design, quoteFields.message].filter(Boolean).forEach((field) => {
       field.addEventListener('input', updateQuotePreview);
       field.addEventListener('change', updateQuotePreview);
+    });
+
+    optionalValidationFields.forEach(({ field, errorId, message }) => {
+      if (!field) return;
+      const refreshError = () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateOptionalField(field, errorId, message);
+        updateQuotePreview();
+      };
+      field.addEventListener('input', refreshError);
+      field.addEventListener('change', refreshError);
+    });
+
+    // Keep the persistent mobile contact bar out of the way while the quote form is in use.
+    quoteForm.addEventListener('focusin', () => document.body.classList.add('form-interacting'));
+    quoteForm.addEventListener('focusout', (event) => {
+      if (!quoteForm.contains(event.relatedTarget)) document.body.classList.remove('form-interacting');
     });
 
     quotePhone.addEventListener('blur', () => {
@@ -369,7 +448,7 @@
           } else {
             throw new Error('Clipboard API unavailable');
           }
-          setQuoteStatus('متن سفارش کپی شد؛ هنوز برای کارن ارسال نشده است.', 'success');
+          setQuoteStatus('متن درخواست کپی شد؛ هنوز برای کارن ارسال نشده است.', 'success');
         } catch (_error) {
           const helper = document.createElement('textarea');
           helper.value = text;
@@ -388,7 +467,7 @@
           helper.remove();
           setQuoteStatus(
             copied
-              ? 'متن سفارش کپی شد؛ هنوز برای کارن ارسال نشده است.'
+              ? 'متن درخواست کپی شد؛ هنوز برای کارن ارسال نشده است.'
               : 'کپی خودکار انجام نشد. متن پیش‌نمایش را انتخاب و دستی کپی کنید.',
             copied ? 'success' : 'warning'
           );

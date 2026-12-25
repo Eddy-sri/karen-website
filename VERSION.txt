@@ -1,8 +1,11 @@
 KAREN Website
-Version: 7.0
-Release: Technical SEO Foundation — Sticker Service Page Preview
-Base: V6.1 source package
-Architecture: HTML + CSS + Vanilla JavaScript + GitHub Pages
-New service URL: /services/sticker-printing-installation/
-Service page index status: noindex pending owner approval
-Additional service pages: not created pending approval
+Version: 7.1
+Release: One-Page Design Refinement & Responsive Optimization
+Base: V7.0 Preview source package
+Status: RELEASE CANDIDATE
+Architecture: HTML5 + CSS3 + Vanilla JavaScript + Local Fonts + GitHub Pages
+Main page: One-page Persian RTL experience
+Service sticker page: preserved, noindex pending owner approval
+Analytics: none (owner decision)
+Backend/Database: none
+Production URL: https://eddy-sri.github.io/karen-website/

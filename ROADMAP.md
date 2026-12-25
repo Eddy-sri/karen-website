@@ -1,35 +1,33 @@
 # ROADMAP — KAREN
 
-## V7.0 — Technical SEO Foundation / Sticker Page Preview (current)
-- تحقیق واقعی intent و رقبا بدون عددسازی حجم/سختی کلمات.
-- Keyword Map و جلوگیری از cannibalization.
-- پیاده‌سازی صفحه مستقل چاپ و نصب استیکر.
-- صفحه تا تأیید مالک noindex و خارج از sitemap است.
+## V7.1 — One-Page Design Refinement & Responsive Optimization (current)
+- تکمیل مسیر اصلی تک‌صفحه‌ای، خوانایی، هدر، فرم، کنتراست و responsive.
+- آماده‌سازی Release Candidate و مستندسازی تست‌ها.
 
-## V7.0.1 — Sticker Page Approval & Indexing
-- تأیید مشخصات متریال، روش نصب، محدوده پوشش و ادعاهای صفحه توسط مالک.
-- حذف noindex و افزودن URL به sitemap.
-- بررسی URL در Search Console.
+## V7.1.1 — Owner Review & Production Verification
+- آپلود دستی نسخه V7.1 در GitHub Pages توسط مالک.
+- بررسی خروجی واقعی موبایل و دسکتاپ.
+- تأیید فرم، تماس، واتساپ و صفحه 404 روی Production.
+- ثبت Search Console و بررسی Sitemap پس از دسترسی مالک.
 
-## V7.1 — Mesh Service Page
-- فقط پس از تأیید جزئیات فنی مش و نوع نصب قابل ارائه.
-- محتوای مستقل، قیمت‌سازها و CTA.
+## V7.2 — Sticker Service Approval & Indexing
+- تأیید فنی و محتوایی صفحه استیکر.
+- حذف `noindex` و افزودن URL به Sitemap فقط پس از تأیید مالک.
+- URL Inspection در Search Console.
 
-## V7.2 — Plexi Service Page
-- فقط پس از تأیید دقیق مدل تأمین/ساخت/هماهنگی تولید قطعات پلکسی.
-- پرهیز از ادعای کارگاه یا دستگاه متعلق به کارن.
+## V7.3 — Mesh Service Page
+- فقط پس از تأیید انواع مش، کاربردها، محدودیت‌ها و روش اجرا.
 
-## V7.3 — Informational Content
-- مقاله تفاوت استیکر و مش پس از تأیید فنی.
-- محتوای انتخاب متریال و عوامل قیمت، فقط با ارزش مستقل.
+## V7.4 — Plexi Service Page
+- فقط پس از روشن‌شدن مدل تأمین/ساخت/هماهنگی تولید و خدمات قابل ارائه.
 
-## V7.4 — Local SEO & Search Console
-- راه‌اندازی/تکمیل Google Business Profile مطابق مدل واقعی service-area یا storefront.
-- پایش Queries، impressions، clicks، CTR و indexing.
-- اجرای Lighthouse و پایش Core Web Vitals پس از انتشار.
+## V7.5 — Informational Content & Local SEO
+- مقاله تفاوت استیکر و مش و راهنمای متریال پس از fact-check.
+- تکمیل Google Business Profile مطابق مدل واقعی کسب‌وکار، در صورت احراز شرایط.
 
-## V8.0 — Content Management Improvements
-- ساده‌سازی مدیریت صفحات و Portfolio بدون افزودن CMS غیرضروری.
+## V8.0 — Analytics & Measurement (deferred)
+- Analytics فعلاً روی `none` باقی می‌ماند.
+- هر ابزار یا اسکریپت خارجی فقط پس از تأیید جداگانه مالک قابل بررسی است.
 
 ## V9.0 — Business Automation
-- فقط پس از اثبات نیاز عملیاتی.
+- فقط در صورت اثبات نیاز عملیاتی؛ بدون افزودن پیچیدگی غیرضروری.
