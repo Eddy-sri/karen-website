@@ -87,6 +87,9 @@
   --radius-pill: 999px;
   --shadow-card: 0 12px 32px rgba(25, 27, 32, 0.08);
   --shadow-raised: 0 18px 42px rgba(25, 27, 32, 0.13);
+  --field-height: 3.25rem;
+  --button-height: 3rem;
+  --touch-target: 2.75rem;
 }
 
 html {
@@ -120,6 +123,7 @@ textarea {
 
 .container {
   width: min(var(--container), calc(100% - (var(--page-gutter) * 2)));
+  margin-inline: auto;
 }
 
 /* A predictable type hierarchy: Persian text uses no artificial tracking. */
@@ -258,6 +262,7 @@ p {
   font-size: var(--text-sm);
   line-height: 1.6;
   font-weight: 700;
+  white-space: nowrap;
 }
 .hero-call-icon { width: 40px; height: 40px; font-size: 1.125rem; }
 .hero-proof { gap: 0.625rem; }
@@ -730,7 +735,8 @@ small { font-size: var(--text-xs); line-height: 1.8; }
 .quote-form-v52 .quote-form-heading h3 { margin: 0; color: #191B20; font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.5; }
 .quote-form-v52 .quote-form-heading > p:last-child { margin: 0; color: #5E626B; font-size: .9375rem; line-height: 1.9; }
 .quote-step-label { margin: 0; color: #C91D31; font-size: .75rem; font-weight: 800; letter-spacing: 0; }
-.quote-required-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.quote-required-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
+.quote-required-grid .quote-field label { min-height: 2.6rem; display: flex; align-items: flex-end; }
 .quote-field { display: grid; gap: .4rem; min-width: 0; }
 .quote-form-v52 .quote-field label { margin: 0; color: #30323A; font-size: .875rem; font-weight: 700; line-height: 1.7; }
 .quote-form-v52 .quote-field label span { color: #C91D31; }
@@ -842,8 +848,8 @@ small { font-size: var(--text-xs); line-height: 1.8; }
 }
 
 /* Tablet-width header: switch to the disclosure menu before the desktop links become cramped. */
-@media (min-width: 701px) and (max-width: 740px) {
-  .header-inner { height: 68px; gap: 10px; }
+@media (max-width: 860px) {
+  .header-inner { min-height: 68px; height: 68px; gap: 10px; }
   .menu-toggle { display: inline-grid; }
   .main-nav {
     display: none;
@@ -863,16 +869,56 @@ small { font-size: var(--text-xs); line-height: 1.8; }
     overscroll-behavior: contain;
   }
   .main-nav.is-open { display: flex; }
-  .main-nav a { display: flex; min-height: 48px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .main-nav a { display: flex; min-height: 48px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
   .main-nav a:last-child { border-bottom: 0; }
 }
+.main-nav a { white-space: nowrap; }
 
-
-/* V7.1.1 — desktop alignment and readable hero width. */
-.container { margin-inline: auto; }
-@media (min-width: 1001px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-copy { min-width: 0; max-width: 36rem; }
-  .hero-copy h1 { max-width: 100%; font-size: clamp(2.5rem, 3.4vw, 3.75rem); line-height: 1.35; }
-  .hero-lead { max-width: 38rem; }
+/* V7.2 — production alignment, shared control sizes, and overflow guards. */
+html, body { max-width: 100%; }
+.hero-copy h1 { max-width: 14ch; }
+.header-cta,
+.button,
+.quote-actions .button {
+  min-height: var(--button-height);
 }
+.quote-form input,
+.quote-form select,
+.quote-form-v52 .quote-field input,
+.quote-form-v52 .quote-field select {
+  min-height: var(--field-height);
+  height: var(--field-height);
+}
+.quote-form textarea,
+.quote-form-v52 .quote-field textarea {
+  min-height: 7.5rem;
+  height: auto;
+}
+.service-card,
+.service-application-card,
+.process-step,
+.quote-form,
+.quote-preview {
+  border-radius: var(--radius-lg);
+}
+.quote-form-v52 .quote-field input,
+.quote-form-v52 .quote-field select,
+.quote-form-v52 .quote-field textarea,
+.button {
+  border-radius: var(--radius-sm);
+}
+.instagram-link[hidden] { display: none !important; }
+.instagram-link {
+  min-height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+.footer-main .instagram-link { color: #e7e4de; }
+.error-page-phone { margin: 0; }
+.error-page-phone a { color: var(--color-brand-dark); font-weight: 700; }
+.hero-art, .service-page-hero-visual, .story-art { max-width: 100%; }
+@media (max-width: 700px) {
+  .hero-copy h1 { max-width: none; }
+  .container { margin-inline: auto; }
+}
+

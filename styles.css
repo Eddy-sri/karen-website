@@ -88,7 +88,8 @@ h1, h2, h3, p { margin-top: 0; }
 html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);text-align:right;direction:rtl;line-height:1.9;overflow-wrap:break-word}
 ::selection{background:rgba(227,43,61,.2);color:var(--ink)}
-.container{width:min(var(--container),calc(100% - 56px))}
+.container{width:min(var(--container),calc(100% - 56px));margin-inline:auto}
+img{max-width:100%;height:auto}
 .site-header{background:rgba(25,27,32,.94);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 30px rgba(0,0,0,.08)}
 .header-inner{height:78px;gap:26px;min-width:0}
 .brand{gap:12px}
@@ -311,7 +312,3 @@ h1 em,h2 em{color:#ff5969}
   .section-heading h2,.approach-heading h2,.portfolio-inner h2,.faq-grid h2,.contact-copy h2,.story-copy h2{font-size:35px}
   .hero-call-link{font-size:10px}
 }
-
-
-/* V7.1.1 — center the shared content frame on every viewport. */
-.container { margin-inline: auto; }

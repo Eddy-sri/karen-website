@@ -1,13 +1,16 @@
 KAREN Website
-Version: 7.1.1
-Release: Desktop Layout & Plain-Language Content Correction
-Base: V7.1
-Status: GitHub Pages deployment triggered; live visual verification required
-Architecture: HTML5 + CSS3 + Vanilla JavaScript + Local Fonts + GitHub Pages
-Main page: Persian RTL one-page experience
-Desktop fix: centered shared containers; adjusted hero typography
-Content: factual service-led copy; removed personal-origin narrative
-Service sticker page: preserved, noindex pending owner technical approval
+Version: 7.2.1
+Release: Owner domain and Instagram applied; remaining lab tests
+Base: V7.2.0 production pass
+Status: READY FOR OWNER REVIEW
+Architecture: HTML5 + CSS3 + Vanilla JavaScript + Local Fonts
+Hosting target: Hamravesh Darkube via Hamgit + Dockerfile
+Main page: One-page Persian RTL experience
+Service sticker page: preserved, noindex pending owner approval
 Analytics: none (owner decision)
 Backend/Database: none
-Production URL: https://eddy-sri.github.io/karen-website/
+Domain: karensticker.ir
+Canonical origin used in files: https://karensticker.ir
+www vs non-www: owner choice still required on Hamravesh
+DNS: copy values from the Hamravesh panel; do not invent records
+Instagram: https://www.instagram.com/shahram.farnam/

@@ -25,6 +25,30 @@
   if (yearTarget) yearTarget.textContent = String(new Date().getFullYear());
   updateContactLinks();
 
+  function isSafeInstagramUrl(value) {
+    try {
+      const url = new URL(String(value || '').trim());
+      return url.protocol === 'https:' && /(^|\.)instagram\.com$/i.test(url.hostname);
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function updateInstagramLinks() {
+    const instagramUrl = String(config.instagramUrl || '').trim();
+    const ready = isSafeInstagramUrl(instagramUrl);
+    $$('[data-instagram-link]').forEach((link) => {
+      if (!ready) {
+        link.hidden = true;
+        link.removeAttribute('href');
+        return;
+      }
+      link.hidden = false;
+      link.href = instagramUrl;
+    });
+  }
+  updateInstagramLinks();
+
   // Mobile navigation: keep its visual state and accessible state in sync.
   const menuButton = $('.menu-toggle');
   const nav = $('.main-nav');
@@ -78,7 +102,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 700) setMenuOpen(false);
+      if (window.innerWidth > 860) setMenuOpen(false);
     });
   }
 
@@ -111,6 +135,8 @@
     { field: quoteFields.height, errorId: 'height-error', message: 'ارتفاع را به‌صورت عدد مثبت وارد کنید.' },
     { field: quoteFields.quantity, errorId: 'quantity-error', message: 'تعداد باید یک عدد صحیح مثبت باشد.' }
   ];
+  const locationErrorId = 'location-error';
+  const messageErrorId = 'message-error';
 
   const numeralMap = {
     '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
@@ -129,11 +155,15 @@
 
   function normalizeIranianMobile(value) {
     const raw = String(value == null ? '' : value).trim();
-    if (!raw || !/^\+?[\d۰-۹٠-٩\s().-]+$/.test(raw)) return null;
-    let digits = toEnglishDigits(raw).replace(/[\s().+-]/g, '');
-    if (raw.startsWith('+') && digits.startsWith('00')) return null;
+    if (!raw) return null;
+    const converted = toEnglishDigits(raw);
+    if (/[A-Za-z\u0600-\u06FF]/.test(converted)) return null;
+    const hadPlus = converted.trim().startsWith('+');
+    let digits = converted.replace(/\D/g, '');
+    if (!digits) return null;
+    if (hadPlus && digits.startsWith('00')) return null;
     if (digits.startsWith('0098')) digits = digits.slice(4);
-    else if (digits.startsWith('98')) digits = digits.slice(2);
+    else if (digits.startsWith('98') && (digits.length === 12 || digits.length === 13)) digits = digits.slice(2);
     if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
     if (!/^09\d{9}$/.test(digits)) return null;
     return {
@@ -296,6 +326,28 @@
     return valid;
   }
 
+  function validateLocationField() {
+    const field = quoteFields.location;
+    if (!field) return true;
+    const value = cleanLine(field.value);
+    const valid = !value || (value.length >= 2 && value.length <= 120);
+    const message = valid ? '' : 'محدوده اجرا را با حداقل دو نویسه وارد کنید.';
+    field.setCustomValidity(message);
+    setInlineFieldError(field, locationErrorId, message);
+    return valid;
+  }
+
+  function validateMessageField() {
+    const field = quoteFields.message;
+    if (!field) return true;
+    const value = cleanLine(field.value);
+    const valid = !value || (value.length >= 3 && value.length <= 700);
+    const message = valid ? '' : 'توضیح تکمیلی را با حداقل سه نویسه بنویسید یا خالی بگذارید.';
+    field.setCustomValidity(message);
+    setInlineFieldError(field, messageErrorId, message);
+    return valid;
+  }
+
   function areOptionalFieldsValid() {
     if (!getService() || getService() === 'هنوز مطمئن نیستم') return true;
     return optionalValidationFields.every(({ field }) => {
@@ -315,8 +367,8 @@
       setInlineFieldError(quoteName, 'name-error', nameValue.length >= 2 ? '' : 'نام را با حداقل دو حرف وارد کنید.');
     }
     if (quotePhone) {
-      quotePhone.setCustomValidity(normalizedPhone ? '' : 'شماره موبایل را به‌صورت معتبر وارد کنید؛ مانند ۰۹۱۲۰۸۶۳۷۷۱.');
-      setInlineFieldError(quotePhone, 'phone-error', normalizedPhone ? '' : 'شماره موبایل معتبر نیست؛ نمونه: ۰۹۱۲۰۸۶۳۷۷۱.');
+      quotePhone.setCustomValidity(normalizedPhone ? '' : 'شماره موبایل را به‌صورت معتبر وارد کنید؛ مانند ۰۹۱۲۳۴۵۶۷۸۹.');
+      setInlineFieldError(quotePhone, 'phone-error', normalizedPhone ? '' : 'شماره موبایل معتبر نیست؛ نمونه: ۰۹۱۲۳۴۵۶۷۸۹.');
     }
     if (serviceSelect) {
       serviceSelect.setCustomValidity(service ? '' : 'لطفاً خدمت موردنظر را انتخاب کنید یا «هنوز مطمئن نیستم» را بزنید.');
@@ -331,6 +383,8 @@
     } else {
       clearOptionalFieldErrors();
     }
+    if (!validateLocationField()) optionalFieldsValid = false;
+    if (!validateMessageField()) optionalFieldsValid = false;
 
     const valid = nameValue.length >= 2 && !!normalizedPhone && !!service && optionalFieldsValid;
     if (!valid && showMessage) {
@@ -340,7 +394,7 @@
           : 'لطفاً مقدار ابعاد یا تعداد را بررسی کنید.',
         'error'
       );
-      const firstInvalid = [quoteName, quotePhone, serviceSelect, ...optionalValidationFields.map(({ field }) => field)]
+      const firstInvalid = [quoteName, quotePhone, serviceSelect, ...optionalValidationFields.map(({ field }) => field), quoteFields.location, quoteFields.message]
         .find((field) => field && field.getAttribute('aria-invalid') === 'true' && !field.closest('[hidden]'));
       if (firstInvalid) {
         const closedDetails = firstInvalid.closest('details:not([open])');
@@ -362,9 +416,13 @@
 
     const message = buildQuoteMessage();
     quotePreviewText.textContent = message;
+    const locationValue = cleanLine(quoteFields.location && quoteFields.location.value);
+    const messageValue = cleanLine(quoteFields.message && quoteFields.message.value);
     const valid = cleanLine(quoteName && quoteName.value).length >= 2 &&
       !!normalizeIranianMobile(quotePhone && quotePhone.value) &&
-      !!getService() && areOptionalFieldsValid();
+      !!getService() && areOptionalFieldsValid() &&
+      (!locationValue || (locationValue.length >= 2 && locationValue.length <= 120)) &&
+      (!messageValue || (messageValue.length >= 3 && messageValue.length <= 700));
 
     if (valid && quoteStatus && quoteStatus.dataset.state === 'error') setQuoteStatus('', 'info');
     if (copyQuoteButton) copyQuoteButton.disabled = !valid;
@@ -406,6 +464,16 @@
       };
       field.addEventListener('input', refreshError);
       field.addEventListener('change', refreshError);
+    });
+
+    [quoteFields.location, quoteFields.message].filter(Boolean).forEach((field) => {
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') {
+          if (field === quoteFields.location) validateLocationField();
+          else validateMessageField();
+        }
+        updateQuotePreview();
+      });
     });
 
     // Keep the persistent mobile contact bar out of the way while the quote form is in use.
