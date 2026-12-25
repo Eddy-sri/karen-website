@@ -1,12 +1,14 @@
-# راهنمای انتشار KAREN V7.1
+# راهنمای انتشار KAREN V7.1.1
 
-نسخه کامل و مرحله‌ای در `DEPLOYMENT-GUIDE.md` قرار دارد.
+اصلاحات V7.1.1 در مخزن GitHub ثبت می‌شوند؛ نیازی به آپلود ZIP یا ساخت مخزن جدید نیست.
 
-خلاصه:
-1. `karen-website-v7.1-onepage.zip` را دانلود و Extract کنید.
-2. محتویات داخل ZIP را (نه پوشه والد) در ریشه مخزن `Eddy-sri/karen-website` و شاخه `main` آپلود کنید.
-3. Commit ثبت کنید؛ پیام پیشنهادی `Deploy KAREN V7.1 — One-page responsive refinement`.
-4. در Settings → Pages، Branch روی `main` و Folder روی `/(root)` باشد.
-5. پس از انتشار، `https://eddy-sri.github.io/karen-website/` را در موبایل و دسکتاپ بررسی کنید.
+1. مخزن را باز کنید: https://github.com/Eddy-sri/karen-website
+2. از شاخه `main` مطمئن شوید آخرین Commit با عنوان اصلاح چیدمان دسکتاپ و بازنویسی محتوا ثبت شده است.
+3. به **Actions → pages build and deployment** بروید.
+4. آخرین اجرا را باز کنید و مطمئن شوید مراحل build و deploy هر دو `success` هستند.
+5. سایت را با آدرس زیر باز کنید: https://eddy-sri.github.io/karen-website/
+6. در Chrome کلیدهای `Ctrl + Shift + R` را بزنید.
+7. در دسکتاپ 1440px و 1920px بررسی کنید که لوگو و متن Hero از قاب بیرون نزده باشند.
+8. در موبایل 390px منو، فرم، تماس و واتساپ را بررسی کنید.
 
-صفحه استیکر همچنان `noindex,follow` است؛ تا تأیید مالک آن را ایندکس نکنید. دستیار Commit، Push یا Deploy نکرده است.
+صفحه استیکر همچنان `noindex,follow` است و تا تأیید اطلاعات فنی نباید ایندکس شود. هیچ Analytics یا اسکریپت خارجی اضافه نشده است.

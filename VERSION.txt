@@ -1,11 +1,13 @@
 KAREN Website
-Version: 7.1
-Release: One-Page Design Refinement & Responsive Optimization
-Base: V7.0 Preview source package
-Status: RELEASE CANDIDATE
+Version: 7.1.1
+Release: Desktop Layout & Plain-Language Content Correction
+Base: V7.1
+Status: GitHub Pages deployment triggered; live visual verification required
 Architecture: HTML5 + CSS3 + Vanilla JavaScript + Local Fonts + GitHub Pages
-Main page: One-page Persian RTL experience
-Service sticker page: preserved, noindex pending owner approval
+Main page: Persian RTL one-page experience
+Desktop fix: centered shared containers; adjusted hero typography
+Content: factual service-led copy; removed personal-origin narrative
+Service sticker page: preserved, noindex pending owner technical approval
 Analytics: none (owner decision)
 Backend/Database: none
 Production URL: https://eddy-sri.github.io/karen-website/
