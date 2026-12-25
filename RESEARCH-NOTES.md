@@ -1,53 +1,33 @@
-# Research Notes — KAREN V5 Typography & UI
+# Research & Implementation Notes — KAREN V6.1
 
-This note records the standards used to refine the existing V4 website. It is not a claim of formal WCAG certification or a substitute for testing on real devices.
+## Product decision
 
-## 1. Typeface selection
+The portfolio is data-driven and remains part of the existing static HTML/CSS/Vanilla JavaScript architecture. Project entries are maintained in `assets/data/portfolio.js`; no CMS, backend or database was introduced.
 
-The project bundles Noto Sans Arabic locally in WOFF2 format. The Noto documentation describes Noto as a multilingual font collection and identifies Noto Sans Arabic as a sans-serif family for Arabic-script content. The font is distributed under the SIL Open Font License 1.1, which permits bundling with software subject to the license terms. The license file is included in `assets/fonts/`.
+## Publication integrity
 
-References:
-- Noto font usage guidance: https://notofonts.github.io/noto-docs/website/use/
-- Noto Arabic project and license: https://github.com/notofonts/arabic
+- Only real completed KAREN projects may be published.
+- Each entry must explicitly confirm `isRealProject`, `permissionToPublish`, `privacyReviewed` and `published` as `true`.
+- All portfolio image paths must be local and under `assets/portfolio/`.
+- No sample, generated or reference project was inserted into the live data.
+- Current published project count is zero, so the portfolio and its navigation link stay hidden.
 
-## 2. Text hierarchy
+## UX behavior
 
-The V4 stylesheet mixed small text sizes (often 9–13px) with oversized headings (up to 82px), and used several separate mobile overrides. V5 consolidates the hierarchy into named CSS tokens and a single stylesheet loaded after the V4 visual layer.
+- Filters appear only when there are at least four valid projects and two distinct service types.
+- Project details show only non-empty verified fields.
+- Before/after comparison requires both images.
+- Gallery navigation supports buttons, ArrowLeft/ArrowRight, Escape and touch swipe.
+- Similar-project CTA selects the service and appends the project title to the quote form; it never submits or sends anything.
 
-The 13px caption floor, 15px secondary text, 16px body text and fluid heading sizes are project design choices for this Persian service website; WCAG does not prescribe a universal font-size scale.
+## Performance and privacy
 
-## 3. Accessibility baseline
+- Images are local; no remote image hosts or temporary URLs are used.
+- Card images are lazy-loaded with intrinsic dimensions and optional AVIF/WebP responsive sources.
+- Missing cover images fall back to another project image; cards with no loadable image are removed.
+- The static site does not collect or store project viewer data.
+- Owner must obtain client consent and review sensitive details before publishing images.
 
-The design targets WCAG 2.2 AA principles:
+## Verification limits
 
-- Normal text contrast should be at least 4.5:1; large text at least 3:1.
-- Text should remain resizable to 200% without loss of content or functionality.
-- WCAG 2.2 AA sets 24×24 CSS pixels as the minimum pointer target size in most cases. This project uses 44–48px targets for primary controls where layout permits, for easier touch use.
-- Reduced-motion preferences are respected.
-
-References:
-- WCAG 2.2, Contrast Minimum: https://www.w3.org/TR/WCAG22/#contrast-minimum
-- WCAG 2.2, Resize Text: https://www.w3.org/TR/WCAG22/#resize-text
-- WCAG 2.2, Target Size Minimum: https://www.w3.org/TR/WCAG22/#target-size-minimum
-
-## 4. Contrast checks for key V5 combinations
-
-Calculated using the WCAG relative-luminance contrast formula:
-
-| Foreground | Background | Ratio | Intended use |
-|---|---|---:|---|
-| `#5e626b` | `#faf8f3` | 5.76:1 | Supporting copy on light surfaces |
-| `#c91d31` | `#faf8f3` | 5.34:1 | Small accent text on light surfaces |
-| `#ffffff` | `#c91d31` | 5.67:1 | Primary CTA background |
-| `#ffffff` | `#a91528` | 6.54:1 | Darker CTA gradient stop |
-| `#ff7683` | `#191b20` | 6.70:1 | Accent text on dark surfaces |
-| `#ffffff` | `#147a4c` | 5.36:1 | WhatsApp action button |
-
-These are token-pair calculations, not a complete page-wide audit. Images, overlays, focus states and all rendered combinations still require manual and automated testing.
-
-## 5. Implementation notes
-
-- `design-system.css` is intentionally separate from `styles.css`; it is loaded after the legacy V4 visual layer so the new scale wins in the cascade.
-- Fonts are self-hosted to avoid requiring a third-party font CDN at runtime.
-- The existing V4 content, number, WhatsApp flow, logo assets and static hosting architecture are preserved.
-- The form prepares a WhatsApp message. It does not persist requests to a database.
+Static syntax, HTML/CSS parsing, local path and data-model checks passed. Chromium navigation to the local preview was blocked by the execution environment, so visual and touch behavior remain unverified in a real browser/device.

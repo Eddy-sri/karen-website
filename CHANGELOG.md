@@ -1,17 +1,53 @@
-# Changelog
+# CHANGELOG — KAREN Website
 
-## V5.0 — Typography and design-system standardization
+## V7.0 — Technical SEO & Sticker Service Page Preview (current)
 
-- Added locally hosted Noto Sans Arabic in four weights.
-- Added responsive type scale and shared design tokens.
-- Increased previously undersized body, card, process, FAQ, form and footer text.
-- Standardized Persian line-height and removed artificial negative tracking from Persian text.
-- Standardized button, navigation, input and touch target sizing.
-- Added design-system documentation and deployment instructions.
-- Preserved V4 content, brand palette, logo assets, contact number and WhatsApp form behavior.
+### Added
+- تحقیق کلمات کلیدی و Keyword Map بدون ساخت حجم جستجو یا سختی تخمینی.
+- بررسی نمونه صفحات رقبا و ثبت فرصت محتوایی برای KAREN.
+- صفحه مستقل فارسی و راست‌چین «چاپ و نصب استیکر» در مسیر `services/sticker-printing-installation/`.
+- عنوان، توضیحات، canonical و Open Graph absolute برای صفحه خدمت.
+- تصویر اجتماعی محلی اختصاصی `assets/og-sticker-service.jpg` با نسبت 1200×630.
+- داده ساختاریافته Schema.org از نوع `Service` و `BreadcrumbList`.
+- لینک داخلی از کارت خدمت استیکر در صفحه اصلی.
+- پیش‌انتخاب خدمت استیکر در فرم از طریق query string.
+- مستند تحقیق SEO و چک‌لیست تأیید فنی مالک.
 
-## V4.0 — Brand and UI refinement
+### Preserved
+- معماری Static، هویت بصری، رنگ‌ها، فونت، لوگو، فرم V5.2 و Portfolio V6.1.
+- آدرس تماس و ساختار GitHub Pages Project Site.
 
-- Refined brand colors, logo placement and browser favicon.
-- Rewrote copy in a more direct tone.
-- Refined the page sections and mobile contact actions.
+### Release safeguards
+- صفحه خدمت تا تأیید مالک `noindex,follow` است و در sitemap قرار ندارد.
+- هیچ صفحه مش/پلکسی یا مقاله‌ای در این مرحله ساخته نشده است.
+- LocalBusiness Schema اضافه نشده چون آدرس واقعی و قابل انتشار تأیید نشده است.
+- جزئیات فنی متریال، قیمت، ماندگاری، تجهیزات و زمان تحویل به‌صورت قطعی ادعا نشده‌اند.
+
+## V6.1 — Professional Portfolio (current)
+
+### Added
+- ساختار داده متمرکز پروژه‌ها در `assets/data/portfolio.js`.
+- ساختار استاندارد پروژه با شناسه، عنوان، خدمت، متریال، توضیح، محدوده مجاز، جزئیات اجرا، تصویر شاخص، گالری چندتصویری و مقایسه قبل/بعد.
+- نمایش جزئیات پروژه در پنجره دسترس‌پذیر.
+- Lightbox با تصویر قبلی/بعدی، کلیدهای چپ/راست و بستن با Escape.
+- جابه‌جایی تصاویر با لمس و کشیدن در موبایل.
+- مقایسه قبل/بعد فقط در صورت وجود هر دو تصویر.
+- فیلتر خدمت فقط وقتی حداقل ۴ پروژه معتبر و دست‌کم ۲ نوع خدمت وجود داشته باشد.
+- دکمه سفارش مشابه که خدمت را در فرم انتخاب و عنوان پروژه را به توضیحات سفارش اضافه می‌کند.
+- بارگذاری تنبل تصاویر کارت‌ها، ابعاد مشخص، پشتیبانی اختیاری AVIF/WebP و srcset محلی.
+- حذف خودکار کارت تصویر شاخص خراب و حذف تصویر خراب از گالری/Lightbox.
+- کنترل انتشار پروژه با سه تأیید: واقعی‌بودن، اجازه انتشار و بررسی حریم خصوصی.
+- راهنمای فارسی ساده برای افزودن، ویرایش و حذف پروژه.
+
+### Preserved
+- معماری Static: HTML، CSS و Vanilla JavaScript.
+- فرم هوشمند V5.2، شماره تماس، واتساپ، لوگو، فونت و هویت بصری.
+- سازگاری مسیرهای نسبی با GitHub Pages Project Site.
+
+### Important
+- هیچ پروژه نمونه یا تصویر ساختگی به گالری اضافه نشده است.
+- گالری و لینک منو تا زمان وجود پروژه واقعی معتبر مخفی می‌مانند.
+- آخرین بسته اجرایی موجود در محیط قبل از این نسخه V5.2 بود؛ V6.0 در مرحله قبل ممیزی/استراتژی تصویری داشت اما بسته کد V6.0 در محیط موجود نبود. V6.1 بر مبنای آخرین کد کامل موجود ساخته شده است.
+
+## V5.2
+- فرم هوشمند استعلام قیمت سمت کاربر، اعتبارسنجی موبایل ایران، پیش‌نمایش پیام و انتقال اختیاری به واتساپ.

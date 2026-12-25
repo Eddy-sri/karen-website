@@ -5,32 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191b20">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="کارن؛ طراحی، چاپ و نصب سفارش‌های تبلیغاتی و فروشگاهی با تمرکز روی پلکسی، استیکر و مش.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="کارن | طراحی، چاپ و نصب">
-  <meta property="og:description" content="طراحی، چاپ و نصب سفارش‌های تبلیغاتی و فروشگاهی؛ پلکسی، استیکر، مش و سایر سفارش‌های مرتبط.">
-  <meta property="og:image" content="assets/karen-brand.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/karen-mark.png">
-  <link rel="alternate icon" href="assets/karen-mark.png" type="image/png">
-  <title>کارن | طراحی، چاپ و نصب</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="description" content="کارن؛ هماهنگی تولید و اجرای تبلیغات محیطی و فروشگاهی در تهران، با تمرکز بر پلکسی، استیکر و مش.">
   <meta name="author" content="KAREN">
+  <link rel="canonical" href="https://eddy-sri.github.io/karen-website/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:url" content="https://eddy-sri.github.io/karen-website/">
+  <meta property="og:title" content="کارن | طراحی، هماهنگی تولید و نصب">
+  <meta property="og:description" content="هماهنگی تولید و اجرای سفارش‌های تبلیغاتی و فروشگاهی؛ پلکسی، استیکر، مش و خدمات مرتبط در تهران.">
+  <meta property="og:image" content="https://eddy-sri.github.io/karen-website/assets/og-karen.jpg">
+  <meta property="og:image:secure_url" content="https://eddy-sri.github.io/karen-website/assets/og-karen.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="نشان و نام برند کارن">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="کارن | طراحی، هماهنگی تولید و نصب">
+  <meta name="twitter:description" content="هماهنگی تولید و اجرای سفارش‌های تبلیغاتی و فروشگاهی در تهران.">
+  <meta name="twitter:image" content="https://eddy-sri.github.io/karen-website/assets/og-karen.jpg">
+  <meta name="twitter:image:alt" content="نشان و نام برند کارن">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="alternate icon" href="assets/optimized-karen-mark.webp" type="image/webp">
+  <title>کارن | طراحی، هماهنگی تولید و نصب در تهران</title>
   <link rel="preload" href="assets/fonts/noto-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Base visual styles load first; the V5 design system and accessibility refinements load last. -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="service-pages.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "کارن | طراحی، چاپ و نصب",
+    "@type": "Organization",
+    "name": "کارن | طراحی، هماهنگی تولید و نصب",
+    "url": "https://eddy-sri.github.io/karen-website/",
+    "logo": "https://eddy-sri.github.io/karen-website/assets/optimized-karen-brand.webp",
     "telephone": "+989120863771",
-    "areaServed": {"@type": "City", "name": "تهران"},
-    "address": {"@type": "PostalAddress", "addressLocality": "تهران", "addressCountry": "IR"},
-    "description": "خدمات طراحی، هماهنگی تولید و اجرای تبلیغات محیطی و فروشگاهی با تمرکز بر پلکسی، استیکر و مش."
+    "areaServed": {
+      "@type": "City",
+      "name": "تهران"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+989120863771",
+      "contactType": "customer service",
+      "availableLanguage": ["Persian"]
+    },
+    "description": "هماهنگی تولید و اجرای تبلیغات محیطی و فروشگاهی با تمرکز بر پلکسی، استیکر و مش. چاپ سفارش‌ها با همکاری چاپخانه‌های همکار انجام می‌شود و نصب و اجرا توسط مجموعه کارن انجام می‌گیرد."
   }
   </script>
   <script src="config.js" defer></script>
+  <script src="assets/data/portfolio.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -39,7 +67,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="کارن، صفحه اصلی">
-        <img class="brand-mark" src="assets/karen-mark.webp" alt="نشان کارن">
+        <img class="brand-mark" src="assets/optimized-karen-mark.webp" alt="نشان کارن" width="38" height="38">
         <span class="brand-name">کارن<span>KAREN · طراحی / چاپ / نصب</span></span>
       </a>
 
@@ -51,7 +79,7 @@
         <a href="#services">خدمات</a>
         <a href="#process">روند اجرا</a>
         <a href="#story">داستان کارن</a>
-        <a href="#portfolio">نمونه‌کارها</a>
+        <a href="#portfolio" data-portfolio-link hidden>نمونه‌کارها</a>
       </nav>
 
       <a class="header-cta" href="#contact">تماس برای سفارش <span aria-hidden="true">↙</span></a>
@@ -68,7 +96,7 @@
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">شروع سفارش <span aria-hidden="true">↙</span></a>
             <a class="text-link" href="#services">خدمات را ببینید <span aria-hidden="true">←</span></a>
-            <a class="hero-call-link" href="tel:+989120863771"><span class="hero-call-icon">☎</span><span>تماس مستقیم <b dir="ltr">۰۹۱۲ ۰۸۶ ۳۷۷۱</b></span></a>
+            <a class="hero-call-link" href="tel:+989120863771" data-phone-link><span class="hero-call-icon">☎</span><span>تماس مستقیم <b dir="ltr" data-phone-display>۰۹۱۲ ۰۸۶ ۳۷۷۱</b></span></a>
           </div>
           <div class="hero-proof"><span><i>✓</i> نصب دقیق و تمیز</span><span><i>✓</i> پاسخ‌گویی مستقیم</span><span><i>✓</i> تهران و پروژه‌های منتخب</span></div>
           <div class="hero-note"><span class="note-dot"></span> بررسی هر سفارش با توجه به نیاز و شرایط همان پروژه</div>
@@ -107,19 +135,19 @@
         <div class="service-grid">
           <article class="service-card service-featured">
             <div class="service-visual visual-plexi"><span class="visual-label">01 / ACRYLIC</span><div class="plexi-shape"></div><div class="visual-bottom">سطح شفاف، لبه دقیق</div></div>
-            <div class="service-content"><div class="service-title"><h3>پلکسی</h3><span>۰۱</span></div><p>برای ساخت قطعات، حروف، استند و اجزای تبلیغاتی؛ متناسب با طرح و کاربرد موردنظر.</p><a href="#contact" class="card-link">مشاوره درباره پلکسی <span>↙</span></a></div>
+            <div class="service-content"><div class="service-title"><h3>پلکسی</h3><span>۰۱</span></div><p>برای ساخت قطعات، حروف، استند و اجزای تبلیغاتی؛ متناسب با طرح و کاربرد موردنظر.</p><a href="#contact" class="card-link" data-quote-service="پلکسی">مشاوره درباره پلکسی <span>↙</span></a></div>
           </article>
           <article class="service-card">
             <div class="service-visual visual-sticker"><span class="visual-label">02 / VINYL</span><div class="sticker-shape"><b>K</b></div><div class="visual-bottom">چاپ و نصب روی سطوح</div></div>
-            <div class="service-content"><div class="service-title"><h3>استیکر</h3><span>۰۲</span></div><p>برای ویترین، سطوح تبلیغاتی و کاربردهای متنوع؛ با توجه به محل استفاده و شرایط نصب.</p><a href="#contact" class="card-link">مشاوره درباره استیکر <span>↙</span></a></div>
+            <div class="service-content"><div class="service-title"><h3>استیکر</h3><span>۰۲</span></div><p>برای ویترین، سطوح تبلیغاتی و کاربردهای متنوع؛ با توجه به محل استفاده و شرایط نصب.</p><a href="#contact" class="card-link" data-quote-service="استیکر">مشاوره درباره استیکر <span>↙</span></a><a href="services/sticker-printing-installation/" class="service-detail-link">جزئیات چاپ و نصب استیکر <span aria-hidden="true">↙</span></a></div>
           </article>
           <article class="service-card">
             <div class="service-visual visual-mesh"><span class="visual-label">03 / MESH</span><div class="mesh-shape"></div><div class="visual-bottom">بافت مشبک و عبور نور</div></div>
-            <div class="service-content"><div class="service-title"><h3>مش</h3><span>۰۳</span></div><p>برای پوشش سطوح شیشه‌ای و فضاهای تبلیغاتی؛ انتخاب نهایی بر اساس شرایط محل انجام می‌شود.</p><a href="#contact" class="card-link">مشاوره درباره مش <span>↙</span></a></div>
+            <div class="service-content"><div class="service-title"><h3>مش</h3><span>۰۳</span></div><p>برای پوشش سطوح شیشه‌ای و فضاهای تبلیغاتی؛ انتخاب نهایی بر اساس شرایط محل انجام می‌شود.</p><a href="#contact" class="card-link" data-quote-service="مش">مشاوره درباره مش <span>↙</span></a></div>
           </article>
         </div>
 
-        <div class="other-services"><span>همچنین</span><p>سایر خدمات چاپ، تابلو و اجرای تبلیغات نیز بر اساس نوع سفارش بررسی می‌شوند.</p><a href="#contact">شرح سفارش شما <b>↙</b></a></div>
+        <div class="other-services"><span>همچنین</span><p>سایر خدمات چاپ، تابلو و اجرای تبلیغات نیز بر اساس نوع سفارش بررسی می‌شوند.</p><a href="#contact" data-quote-service="سایر خدمات">شرح سفارش شما <b>↙</b></a></div>
       </div>
     </section>
 
@@ -148,16 +176,20 @@
 
     <section class="story-section" id="story">
       <div class="container story-grid">
-        <div class="story-art"><img class="story-logo" src="assets/karen-brand.webp" alt="لوگوی کارن؛ طراحی، چاپ و نصب"></div>
+        <div class="story-art"><img class="story-logo" src="assets/optimized-karen-brand.webp" alt="لوگوی کارن؛ طراحی، چاپ و نصب" width="560" height="560" loading="lazy" decoding="async"></div>
         <div class="story-copy"><p class="eyebrow">داستان کارن / ۰۴</p><h2>کارن چطور<br><em>شروع شد؟</em></h2><p>کارن یک کسب‌وکار مستقل در تهران است که با تکیه بر تجربه، دقت در نصب و مسئولیت‌پذیری شکل گرفته و ادامه پیدا کرده است.</p><p>تمرکز اصلی کار روی بررسی درست سفارش، هماهنگی تولید و اجرای تمیز در محل است. در بعضی از پروژه‌ها، پسر خانواده یعنی کارن هم کنار پدر حضور دارد.</p><a class="text-link light-link" href="#contact">برای سفارش تماس بگیرید <span>←</span></a></div>
       </div>
     </section>
 
-    <section class="section portfolio-section" id="portfolio">
+    <section class="section portfolio-section" id="portfolio" hidden>
       <div class="container">
         <div class="section-heading portfolio-heading">
           <div><p class="eyebrow">نمونه‌کارها / ۰۵</p><h2>نمونه اجراها<br><em>و پروژه‌ها</em></h2></div>
           <p class="section-description">در این بخش فقط عکس پروژه‌هایی قرار می‌گیرد که واقعاً توسط کارن انجام شده‌اند. با اضافه‌شدن تصاویر واقعی، هر پروژه با توضیح کوتاه نمایش داده می‌شود.</p>
+        </div>
+        <div class="portfolio-toolbar">
+          <div class="portfolio-filters" id="portfolio-filters" role="group" aria-label="فیلتر نمونه‌کارها" hidden></div>
+          <p class="portfolio-count" id="portfolio-count" aria-live="polite" hidden></p>
         </div>
         <div class="portfolio-grid" id="portfolio-grid" aria-live="polite"></div>
         <div class="portfolio-empty" id="portfolio-empty">
@@ -182,26 +214,170 @@
 
     <section class="contact-section" id="contact">
       <div class="container contact-grid">
-        <div class="contact-copy"><p class="eyebrow">راه ارتباطی / ۰۷</p><h2>برای استعلام و<br><em>هماهنگی تماس بگیرید</em></h2><p>اگر موضوع سفارش، ابعاد تقریبی یا محل اجرا را می‌دانید، در فرم بنویسید. اگر هم هنوز دقیق نیست، فقط تماس بگیرید تا با هم بررسی کنیم.</p><div class="contact-direct"><span>تماس و واتساپ سفارش</span><a class="contact-phone" id="contact-phone" href="tel:+989120863771" dir="ltr">۰۹۱۲ ۰۸۶ ۳۷۷۱</a><small>برای استعلام، هماهنگی یا شروع سفارش مستقیم پیام بدهید.</small><a class="text-link whatsapp-inline" id="contact-whatsapp" href="https://wa.me/989120863771" target="_blank" rel="noopener noreferrer">پیام در واتساپ <span aria-hidden="true">↗</span></a></div></div>
-        <form class="quote-form" id="quote-form">
-          <label for="customer-name">نام شما</label><input id="customer-name" name="name" type="text" autocomplete="name" placeholder="نام و نام خانوادگی" required>
-          <label for="customer-phone">شماره تماس</label><input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ۰۹۱۲ ۰۸۶ ۳۷۷۱" required>
-          <label for="service-type">موضوع سفارش</label><select id="service-type" name="service"><option value="">انتخاب کنید</option><option>پلکسی</option><option>استیکر</option><option>مش</option><option>تابلو و حروف</option><option>سایر خدمات</option><option>هنوز مطمئن نیستم</option></select>
-          <label for="customer-message">توضیح کوتاه درباره سفارش</label><textarea id="customer-message" name="message" rows="4" placeholder="نوع سفارش، ابعاد تقریبی، محل اجرا یا هر توضیحی که می‌دانید را بنویسید."></textarea>
-          <button class="button button-primary form-submit" type="submit">ارسال در واتساپ <span aria-hidden="true">↙</span></button>
-          <p class="form-note" id="form-note" aria-live="polite">با ارسال فرم، متن درخواست در واتساپ آماده می‌شود؛ برای ارسال نهایی، دکمه ارسال را در واتساپ بزنید.</p>
+        <div class="contact-copy"><p class="eyebrow">راه ارتباطی / ۰۷</p><h2>برای استعلام و<br><em>هماهنگی تماس بگیرید</em></h2><p>اگر موضوع سفارش، ابعاد تقریبی یا محل اجرا را می‌دانید، در فرم بنویسید. اگر هم هنوز دقیق نیست، فقط تماس بگیرید تا با هم بررسی کنیم.</p><div class="contact-direct"><span>تماس و واتساپ سفارش</span><a class="contact-phone" id="contact-phone" data-phone-link data-phone-display href="tel:+989120863771" dir="ltr">۰۹۱۲ ۰۸۶ ۳۷۷۱</a><small>برای استعلام، هماهنگی یا شروع سفارش مستقیم پیام بدهید.</small><a class="text-link whatsapp-inline" id="contact-whatsapp" data-whatsapp-link href="https://wa.me/989120863771" target="_blank" rel="noopener noreferrer">پیام در واتساپ <span aria-hidden="true">↗</span></a></div></div>
+        <form class="quote-form quote-form-v52" id="quote-form" aria-describedby="quote-privacy-note" novalidate>
+          <div class="quote-form-heading">
+            <p class="quote-step-label">استعلام قیمت / بدون تعهد</p>
+            <h3>جزئیات سفارش را بفرستید</h3>
+            <p>اطلاعاتی را که می‌دانید وارد کنید؛ موارد نامشخص را می‌توانید خالی بگذارید.</p>
+          </div>
+
+          <div class="quote-required-grid">
+            <div class="quote-field">
+              <label for="customer-name">نام شما <span aria-hidden="true">*</span></label>
+              <input id="customer-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="نام و نام خانوادگی" required aria-describedby="name-error">
+              <small class="quote-field-error" id="name-error"></small>
+            </div>
+
+            <div class="quote-field">
+              <label for="customer-phone">شماره موبایل <span aria-hidden="true">*</span></label>
+              <input id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="مثلاً ۰۹۱۲ ۰۸۶ ۳۷۷۱" required aria-describedby="phone-help phone-error">
+              <small class="quote-field-help" id="phone-help">شماره موبایل ایران؛ ارقام فارسی، عربی یا انگلیسی پذیرفته می‌شود.</small>
+              <small class="quote-field-error" id="phone-error"></small>
+            </div>
+          </div>
+
+          <div class="quote-field">
+            <label for="service-type">چه خدمتی نیاز دارید؟ <span aria-hidden="true">*</span></label>
+            <select id="service-type" name="service" required aria-describedby="service-error">
+              <option value="">انتخاب خدمت</option>
+              <option value="پلکسی">پلکسی</option>
+              <option value="استیکر">استیکر</option>
+              <option value="مش">مش</option>
+              <option value="تابلو و حروف">تابلو و حروف</option>
+              <option value="سایر خدمات">سایر خدمات</option>
+              <option value="هنوز مطمئن نیستم">هنوز مطمئن نیستم</option>
+            </select>
+            <small class="quote-field-error" id="service-error"></small>
+          </div>
+
+          <div class="quote-details" id="quote-details" hidden>
+            <p class="quote-service-hint" id="quote-service-hint">برای برآورد دقیق‌تر می‌توانید چند مورد اختیاری را اضافه کنید.</p>
+
+            <details class="quote-extra-details" id="quote-extra-details">
+              <summary>افزودن جزئیات بیشتر <span>اختیاری</span></summary>
+              <div class="quote-extra-content">
+                <div class="quote-field-grid quote-size-fields" id="quote-size-fields">
+                  <div class="quote-field">
+                    <label for="quote-width">عرض</label>
+                    <input id="quote-width" name="width" type="text" inputmode="decimal" maxlength="12" placeholder="مثلاً ۱۲۰">
+                  </div>
+                  <div class="quote-field">
+                    <label for="quote-height">ارتفاع</label>
+                    <input id="quote-height" name="height" type="text" inputmode="decimal" maxlength="12" placeholder="مثلاً ۸۰">
+                  </div>
+                  <div class="quote-field quote-unit-field">
+                    <label for="quote-unit">واحد اندازه‌گیری</label>
+                    <select id="quote-unit" name="unit">
+                      <option value="سانتی‌متر" selected>سانتی‌متر</option>
+                      <option value="متر">متر</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="quote-field quote-quantity-field" id="quote-quantity-field">
+                  <label for="quote-quantity">تعداد</label>
+                  <input id="quote-quantity" name="quantity" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="مثلاً ۲">
+                </div>
+
+                <div class="quote-field quote-location-field" id="quote-location-field">
+                  <label for="quote-location">محدوده اجرای پروژه</label>
+                  <input id="quote-location" name="location" type="text" maxlength="120" placeholder="مثلاً تهران، محدوده ونک">
+                </div>
+
+                <div class="quote-field-grid quote-choice-grid">
+                  <div class="quote-field quote-install-field" id="quote-install-field">
+                    <label for="quote-install">نیاز به نصب دارید؟</label>
+                    <select id="quote-install" name="installation">
+                      <option value="هنوز مطمئن نیستم" selected>هنوز مطمئن نیستم</option>
+                      <option value="بله">بله</option>
+                      <option value="خیر">خیر</option>
+                    </select>
+                  </div>
+                  <div class="quote-field quote-design-field" id="quote-design-field">
+                    <label for="quote-design">نیاز به طراحی دارید؟</label>
+                    <select id="quote-design" name="design">
+                      <option value="هنوز مطمئن نیستم" selected>هنوز مطمئن نیستم</option>
+                      <option value="بله">بله</option>
+                      <option value="خیر">خیر</option>
+                    </select>
+                  </div>
+                </div>
+
+                <p class="quote-unsure-note" id="quote-unsure-note" hidden>اشکالی ندارد؛ اگر نوع خدمت را نمی‌دانید، فقط توضیح کوتاه یا محدوده پروژه را بنویسید تا هنگام تماس راهنمایی شوید.</p>
+              </div>
+            </details>
+
+            <div class="quote-field quote-message-field">
+              <label for="customer-message">توضیح تکمیلی <span>اختیاری</span></label>
+              <textarea id="customer-message" name="message" rows="3" maxlength="700" placeholder="مثلاً محل نصب شیشه است یا طرح و عکس نمونه دارید؟"></textarea>
+            </div>
+          </div>
+
+          <section class="quote-preview" id="quote-preview" hidden aria-labelledby="quote-preview-title">
+            <div class="quote-preview-heading">
+              <div>
+                <p class="quote-step-label">پیش‌نمایش</p>
+                <h4 id="quote-preview-title">متن درخواست شما</h4>
+              </div>
+              <span class="quote-preview-badge">قابل ویرایش در واتساپ</span>
+            </div>
+            <pre id="quote-preview-text" dir="rtl"></pre>
+            <div class="quote-actions">
+              <button class="button button-secondary quote-copy-button" id="copy-quote" type="button">کپی متن سفارش</button>
+              <a class="button button-primary quote-whatsapp-button" id="whatsapp-send" href="#quote-form" target="_blank" rel="noopener noreferrer" aria-disabled="true">باز کردن واتساپ <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="quote-whatsapp-fallback" id="quote-whatsapp-fallback">اگر واتساپ باز نشد، متن بالا را کپی کنید و به شماره <a href="https://wa.me/989120863771" data-whatsapp-link target="_blank" rel="noopener noreferrer">۰۹۱۲ ۰۸۶ ۳۷۷۱</a> بفرستید.</p>
+            <p class="quote-photo-help">برای برآورد بهتر، بعد از باز شدن واتساپ می‌توانید از آیکون سنجاق یا دوربین، عکس محل اجرا یا نمونه دلخواه را پیوست کنید.</p>
+          </section>
+
+          <p class="quote-privacy-note" id="quote-privacy-note">این سایت اطلاعات را به سرور یا پایگاه داده نمی‌فرستد و در فضای ذخیره‌سازی پایدار مرورگر نگهداری نمی‌کند. متن سفارش تا زمان باز بودن صفحه در حافظه موقت ساخته می‌شود. با انتخاب واتساپ، متن در اختیار WhatsApp قرار می‌گیرد؛ ارسال نهایی فقط با تأیید و فشردن دکمه ارسال توسط شما انجام می‌شود.</p>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="form-note">برای استعلام قیمت، از <a href="tel:+989120863771">تماس مستقیم</a> یا <a href="https://wa.me/989120863771" target="_blank" rel="noopener noreferrer">واتساپ</a> استفاده کنید.</p></noscript>
         </form>
       </div>
     </section>
   </main>
 
-  <div class="mobile-contact-bar" aria-label="راه‌های تماس سریع">
-    <a class="mobile-call" href="tel:+989120863771"><span aria-hidden="true">☎</span> تماس مستقیم</a>
-    <a class="mobile-whatsapp" href="https://wa.me/989120863771" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> واتساپ</a>
+  <dialog class="portfolio-dialog" id="portfolio-detail-dialog" aria-labelledby="portfolio-detail-title">
+    <div class="portfolio-dialog-shell">
+      <div class="portfolio-dialog-topline">
+        <p class="eyebrow">جزئیات پروژه</p>
+        <button class="portfolio-icon-button" type="button" data-close-portfolio-detail aria-label="بستن جزئیات پروژه">×</button>
+      </div>
+      <div class="portfolio-detail-layout">
+        <div class="portfolio-detail-media" id="portfolio-detail-media"></div>
+        <div class="portfolio-detail-copy" id="portfolio-detail-copy">
+          <h3 id="portfolio-detail-title"></h3>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="portfolio-lightbox" id="portfolio-lightbox" aria-label="نمایش تصاویر پروژه">
+    <div class="portfolio-lightbox-shell">
+      <div class="portfolio-lightbox-toolbar">
+        <p class="portfolio-lightbox-count" id="portfolio-lightbox-count" aria-live="polite"></p>
+        <button class="portfolio-icon-button portfolio-lightbox-close" type="button" data-close-portfolio-lightbox aria-label="بستن تصویر">×</button>
+      </div>
+      <div class="portfolio-lightbox-stage" id="portfolio-lightbox-stage">
+        <button class="portfolio-lightbox-nav portfolio-lightbox-prev" id="portfolio-lightbox-prev" type="button" aria-label="تصویر قبلی">‹</button>
+        <img id="portfolio-lightbox-image" alt="" decoding="async">
+        <button class="portfolio-lightbox-nav portfolio-lightbox-next" id="portfolio-lightbox-next" type="button" aria-label="تصویر بعدی">›</button>
+      </div>
+      <p class="portfolio-lightbox-caption" id="portfolio-lightbox-caption"></p>
+      <p class="portfolio-swipe-hint" id="portfolio-swipe-hint">برای جابه‌جایی، تصویر را به چپ یا راست بکشید.</p>
+    </div>
+  </dialog>
+
+  <div class="mobile-contact-bar" role="group" aria-label="راه‌های تماس سریع">
+    <a class="mobile-call" data-phone-link href="tel:+989120863771"><span aria-hidden="true">☎</span> تماس مستقیم</a>
+    <a class="mobile-whatsapp" data-whatsapp-link href="https://wa.me/989120863771" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> واتساپ</a>
   </div>
 
   <footer class="site-footer">
-    <div class="container footer-main"><a class="brand footer-brand" href="#top"><img class="brand-mark" src="assets/karen-mark.webp" alt="نشان کارن"><span class="brand-name">کارن<span>KAREN · طراحی / چاپ / نصب</span></span></a><p>طراحی، هماهنگی تولید و اجرای تبلیغات محیطی و فروشگاهی.</p><a href="#top" class="back-top">بازگشت به بالا ↑</a></div>
+    <div class="container footer-main"><a class="brand footer-brand" href="#top"><img class="brand-mark" src="assets/optimized-karen-mark.webp" alt="نشان کارن" width="38" height="38"><span class="brand-name">کارن<span>KAREN · طراحی / چاپ / نصب</span></span></a><p>طراحی، هماهنگی تولید و اجرای تبلیغات محیطی و فروشگاهی.</p><a href="#top" class="back-top">بازگشت به بالا ↑</a></div>
     <div class="container footer-bottom"><span>© <span id="current-year"></span> KAREN</span><span>طراحی، چاپ و نصب سفارش‌های تبلیغاتی.</span></div>
   </footer>
 </body>

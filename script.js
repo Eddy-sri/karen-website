@@ -1,114 +1,922 @@
 (() => {
-  const config = window.KAREN_CONFIG || {};
-  const menuButton = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.main-nav');
-  const form = document.querySelector('#quote-form');
-  const note = document.querySelector('#form-note');
-  const phoneTarget = document.querySelector('#contact-phone');
-  const whatsappLink = document.querySelector('#contact-whatsapp');
-  const yearTarget = document.querySelector('#current-year');
+  'use strict';
 
-  if (yearTarget) yearTarget.textContent = new Date().getFullYear();
-  if (phoneTarget && config.phoneDisplay) {
-    phoneTarget.textContent = config.phoneDisplay;
-    if (config.phoneInternational) phoneTarget.href = `tel:${config.phoneInternational}`;
+  const config = window.KAREN_CONFIG || {};
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+  const phoneDisplay = String(config.phoneDisplay || '۰۹۱۲ ۰۸۶ ۳۷۷۱');
+  const phoneInternational = String(config.phoneInternational || '+989120863771').replace(/[^\d+]/g, '');
+  const whatsappNumber = String(config.whatsappNumber || '989120863771').replace(/\D/g, '');
+
+  function updateContactLinks() {
+    $$('[data-phone-link]').forEach((link) => {
+      link.href = `tel:${phoneInternational}`;
+    });
+    $$('[data-phone-display]').forEach((node) => {
+      node.textContent = phoneDisplay;
+    });
+    $$('[data-whatsapp-link]').forEach((link) => {
+      link.href = `https://wa.me/${encodeURIComponent(whatsappNumber)}`;
+    });
   }
-  if (whatsappLink && config.whatsappNumber) {
-    whatsappLink.href = `https://wa.me/${encodeURIComponent(config.whatsappNumber)}`;
+
+  const yearTarget = $('#current-year');
+  if (yearTarget) yearTarget.textContent = String(new Date().getFullYear());
+  updateContactLinks();
+
+  // Mobile navigation: keep its visual state and accessible state in sync.
+  const menuButton = $('.menu-toggle');
+  const nav = $('.main-nav');
+
+  function setMenuOpen(open, returnFocus = false) {
+    if (!menuButton || !nav) return;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    nav.classList.toggle('is-open', open);
+    if (returnFocus) menuButton.focus();
   }
 
   if (menuButton && nav) {
     menuButton.addEventListener('click', () => {
-      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'باز کردن منو' : 'بستن منو');
-      nav.classList.toggle('is-open', !isOpen);
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      setMenuOpen(open);
     });
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'باز کردن منو');
-      });
+
+    $$('a', nav).forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, true);
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+      const target = event.target;
+      if (target instanceof Element && !nav.contains(target) && !menuButton.contains(target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) setMenuOpen(false);
     });
   }
 
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+  // Smart client-side quote builder. No backend, database, cookies or browser storage.
+  const quoteForm = $('#quote-form');
+  const quoteName = $('#customer-name');
+  const quotePhone = $('#customer-phone');
+  const serviceSelect = $('#service-type');
+  const quoteDetails = $('#quote-details');
+  const quoteExtraDetails = $('#quote-extra-details');
+  const quotePreview = $('#quote-preview');
+  const quotePreviewText = $('#quote-preview-text');
+  const copyQuoteButton = $('#copy-quote');
+  const whatsappSendLink = $('#whatsapp-send');
+  const quoteStatus = $('#form-status');
 
-      const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const phone = String(data.get('phone') || '').trim();
-      const service = String(data.get('service') || 'مشخص نشده');
-      const message = String(data.get('message') || '').trim();
+  const quoteFields = {
+    width: $('#quote-width'),
+    height: $('#quote-height'),
+    unit: $('#quote-unit'),
+    quantity: $('#quote-quantity'),
+    location: $('#quote-location'),
+    installation: $('#quote-install'),
+    design: $('#quote-design'),
+    message: $('#customer-message')
+  };
 
-      if (!config.whatsappNumber) {
-        if (note) note.textContent = 'ارسال واتساپ هنوز تنظیم نشده است. لطفاً از راه ارتباطی دیگری استفاده کنید.';
-        return;
+  const numeralMap = {
+    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+  };
+
+  function toEnglishDigits(value) {
+    return String(value == null ? '' : value).replace(/[۰-۹٠-٩]/g, (digit) => numeralMap[digit]);
+  }
+
+  function toPersianDigits(value) {
+    return String(value == null ? '' : value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  }
+
+  function normalizeIranianMobile(value) {
+    let digits = toEnglishDigits(value).replace(/\D/g, '');
+    if (digits.startsWith('0098')) digits = digits.slice(4);
+    else if (digits.startsWith('98')) digits = digits.slice(2);
+    if (digits.length === 10 && digits.startsWith('9')) digits = `0${digits}`;
+    if (!/^09\d{9}$/.test(digits)) return null;
+    return {
+      national: digits,
+      international: `+98${digits.slice(1)}`,
+      whatsapp: `98${digits.slice(1)}`
+    };
+  }
+
+  function cleanLine(value) {
+    return String(value || '').replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  }
+
+  function setQuoteStatus(message, state = 'info') {
+    if (!quoteStatus) return;
+    quoteStatus.textContent = message;
+    quoteStatus.dataset.state = state;
+  }
+
+  function readNumber(input) {
+    if (!input) return null;
+    const raw = toEnglishDigits(input.value).replace(/[٫،,]/g, '.').replace(/\s/g, '');
+    if (!raw) return null;
+    const value = Number(raw);
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  function getService() {
+    return serviceSelect ? serviceSelect.value : '';
+  }
+
+  function updateServiceFields(openDetails = false) {
+    if (!serviceSelect || !quoteDetails) return;
+    const service = getService();
+    const unsure = service === 'هنوز مطمئن نیستم';
+    const hasService = !!service;
+    quoteDetails.hidden = !hasService;
+
+    const sizeFields = $('#quote-size-fields');
+    const quantityField = $('#quote-quantity-field');
+    const locationField = $('#quote-location-field');
+    const installField = $('#quote-install-field');
+    const designField = $('#quote-design-field');
+    const unsureNote = $('#quote-unsure-note');
+
+    if (sizeFields) sizeFields.hidden = unsure || !hasService;
+    if (quantityField) quantityField.hidden = unsure || !hasService;
+    if (locationField) locationField.hidden = !hasService;
+    if (installField) installField.hidden = unsure || !hasService;
+    if (designField) designField.hidden = unsure || !hasService;
+    if (unsureNote) unsureNote.hidden = !unsure;
+
+    const hints = {
+      'پلکسی': 'برای پلکسی، ابعاد تقریبی، تعداد و نیاز به نصب به بررسی سفارش کمک می‌کند.',
+      'استیکر': 'برای استیکر، ابعاد و محل اجرا کمک می‌کند متریال و شیوه نصب بهتر بررسی شود.',
+      'مش': 'برای مش، اندازه سطح و محل نصب اطلاعات مفیدی برای بررسی سفارش است.',
+      'تابلو و حروف': 'برای تابلو و حروف، ابعاد تقریبی، محل اجرا و نیاز به نصب را در صورت اطلاع وارد کنید.',
+      'سایر خدمات': 'هر مقدار از ابعاد، تعداد یا محل اجرا را که می‌دانید وارد کنید.',
+      'هنوز مطمئن نیستم': 'اشکالی ندارد؛ برای شروع فقط نام و شماره تماس کافی است. می‌توانید محدوده یا توضیح کوتاهی هم اضافه کنید.'
+    };
+    const hint = $('#quote-service-hint');
+    if (hint) hint.textContent = hints[service] || 'برای برآورد دقیق‌تر می‌توانید چند مورد اختیاری را اضافه کنید.';
+
+    if (quoteExtraDetails && openDetails && hasService) quoteExtraDetails.open = true;
+    if (quotePreview) quotePreview.hidden = !hasService;
+    updateQuotePreview();
+  }
+
+  function buildQuoteMessage() {
+    const service = getService();
+    const name = cleanLine(quoteName && quoteName.value);
+    const phone = normalizeIranianMobile(quotePhone && quotePhone.value);
+    const lines = [
+      'سلام، برای استعلام قیمت از کارن پیام می‌دهم.',
+      `نام: ${name || '—'}`,
+      `شماره تماس: ${phone ? phone.international : cleanLine(quotePhone && quotePhone.value) || '—'}`,
+      `خدمت موردنظر: ${service || 'هنوز انتخاب نشده'}`
+    ];
+
+    if (service && service !== 'هنوز مطمئن نیستم') {
+      const width = readNumber(quoteFields.width);
+      const height = readNumber(quoteFields.height);
+      const unit = quoteFields.unit ? quoteFields.unit.value : 'سانتی‌متر';
+      if (width || height) {
+        const dimensionParts = [];
+        if (width) dimensionParts.push(`عرض ${toPersianDigits(width)} ${unit}`);
+        if (height) dimensionParts.push(`ارتفاع ${toPersianDigits(height)} ${unit}`);
+        lines.push(`ابعاد تقریبی: ${dimensionParts.join('، ')}`);
       }
 
-      const body = [
-        'سلام، برای ثبت سفارش با کارن پیام می‌دهم.',
-        `نام: ${name}`,
-        `شماره تماس: ${phone}`,
-        `موضوع سفارش: ${service}`,
-        `توضیحات: ${message || 'ندارد'}`
-      ].join('\n');
-      const url = `https://wa.me/${encodeURIComponent(config.whatsappNumber)}?text=${encodeURIComponent(body)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      if (note) note.textContent = 'پیام آماده شد؛ لطفاً آن را در واتساپ ارسال کنید.';
+      const quantity = quoteFields.quantity ? Number(toEnglishDigits(quoteFields.quantity.value)) : NaN;
+      if (Number.isInteger(quantity) && quantity > 0) lines.push(`تعداد: ${toPersianDigits(quantity)}`);
+
+      if (quoteFields.installation && quoteFields.installation.value) {
+        lines.push(`نیاز به نصب: ${quoteFields.installation.value}`);
+      }
+      if (quoteFields.design && quoteFields.design.value) {
+        lines.push(`نیاز به طراحی: ${quoteFields.design.value}`);
+      }
+    }
+
+    const location = cleanLine(quoteFields.location && quoteFields.location.value);
+    if (location) lines.push(`محدوده اجرای پروژه: ${location}`);
+
+    const message = cleanLine(quoteFields.message && quoteFields.message.value);
+    if (message) lines.push(`توضیحات تکمیلی: ${message}`);
+
+    lines.push('لطفاً برای بررسی و اعلام برآورد راهنمایی‌ام کنید.');
+    return lines.join('\n');
+  }
+
+  function setInlineFieldError(field, errorId, message) {
+    const errorNode = errorId ? $(`#${errorId}`) : null;
+    if (errorNode) errorNode.textContent = message || '';
+    if (field) {
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+  }
+
+  function isQuoteValid(showMessage = true) {
+    if (!quoteForm) return false;
+    const nameValue = cleanLine(quoteName && quoteName.value);
+    const normalizedPhone = normalizeIranianMobile(quotePhone && quotePhone.value);
+    const service = getService();
+
+    if (quoteName) {
+      quoteName.setCustomValidity(nameValue.length >= 2 ? '' : 'نام را با حداقل دو حرف وارد کنید.');
+      setInlineFieldError(quoteName, 'name-error', nameValue.length >= 2 ? '' : 'نام را با حداقل دو حرف وارد کنید.');
+    }
+    if (quotePhone) {
+      quotePhone.setCustomValidity(normalizedPhone ? '' : 'شماره موبایل را به‌صورت معتبر وارد کنید؛ مانند ۰۹۱۲۰۸۶۳۷۷۱.');
+      setInlineFieldError(quotePhone, 'phone-error', normalizedPhone ? '' : 'شماره موبایل معتبر نیست؛ نمونه: ۰۹۱۲۰۸۶۳۷۷۱.');
+    }
+    if (serviceSelect) {
+      serviceSelect.setCustomValidity(service ? '' : 'لطفاً خدمت موردنظر را انتخاب کنید یا «هنوز مطمئن نیستم» را بزنید.');
+      setInlineFieldError(serviceSelect, 'service-error', service ? '' : 'یک خدمت انتخاب کنید یا «هنوز مطمئن نیستم» را بزنید.');
+    }
+
+    let optionalFieldsValid = true;
+    if (service && service !== 'هنوز مطمئن نیستم') {
+      [quoteFields.width, quoteFields.height].filter(Boolean).forEach((field) => {
+        const raw = toEnglishDigits(field.value).replace(/[٫،,]/g, '.').replace(/\s/g, '');
+        const validDimension = !raw || (readNumber(field) !== null);
+        field.setCustomValidity(validDimension ? '' : 'ابعاد را به‌صورت یک عدد مثبت وارد کنید.');
+        if (validDimension) field.removeAttribute('aria-invalid');
+        else {
+          field.setAttribute('aria-invalid', 'true');
+          optionalFieldsValid = false;
+        }
+      });
+      if (quoteFields.quantity) {
+        const quantityValue = quoteFields.quantity.value;
+        const validQuantity = !quantityValue || (
+          Number.isInteger(Number(toEnglishDigits(quantityValue))) &&
+          Number(toEnglishDigits(quantityValue)) >= 1 &&
+          Number(toEnglishDigits(quantityValue)) <= 100000
+        );
+        quoteFields.quantity.setCustomValidity(validQuantity ? '' : 'تعداد باید یک عدد صحیح بین ۱ تا ۱۰۰۰۰۰ باشد.');
+        if (validQuantity) quoteFields.quantity.removeAttribute('aria-invalid');
+        else {
+          quoteFields.quantity.setAttribute('aria-invalid', 'true');
+          optionalFieldsValid = false;
+        }
+      }
+    }
+
+    const valid = nameValue.length >= 2 && !!normalizedPhone && !!service && optionalFieldsValid;
+    if (!valid && showMessage) {
+      setQuoteStatus(
+        optionalFieldsValid
+          ? 'برای آماده‌کردن متن سفارش، نام، شماره موبایل معتبر و نوع خدمت را تکمیل کنید.'
+          : 'لطفاً مقدار ابعاد یا تعداد را بررسی کنید.',
+        'error'
+      );
+      quoteForm.reportValidity();
+    }
+    return valid;
+  }
+
+  function updateQuotePreview() {
+    if (!quoteForm || !quotePreviewText || !serviceSelect) return;
+    if (!getService()) {
+      quotePreviewText.textContent = 'پس از انتخاب خدمت، پیش‌نمایش پیام اینجا نمایش داده می‌شود.';
+      if (whatsappSendLink) whatsappSendLink.setAttribute('aria-disabled', 'true');
+      if (copyQuoteButton) copyQuoteButton.disabled = true;
+      return;
+    }
+
+    const message = buildQuoteMessage();
+    quotePreviewText.textContent = message;
+    const valid = cleanLine(quoteName && quoteName.value).length >= 2 &&
+      !!normalizeIranianMobile(quotePhone && quotePhone.value) &&
+      !!getService();
+
+    if (copyQuoteButton) copyQuoteButton.disabled = !valid;
+    if (whatsappSendLink) {
+      whatsappSendLink.setAttribute('aria-disabled', String(!valid));
+      whatsappSendLink.href = valid
+        ? `https://wa.me/${encodeURIComponent(whatsappNumber)}?text=${encodeURIComponent(message)}`
+        : '#quote-form';
+    }
+  }
+
+  if (quoteForm && quoteName && quotePhone && serviceSelect) {
+    serviceSelect.addEventListener('change', () => {
+      updateServiceFields(false);
+      setInlineFieldError(serviceSelect, 'service-error', '');
+      updateQuotePreview();
+      setQuoteStatus('', 'info');
+    });
+
+    quoteName.addEventListener('input', () => {
+      if (cleanLine(quoteName.value).length >= 2) setInlineFieldError(quoteName, 'name-error', '');
+    });
+    quotePhone.addEventListener('input', () => {
+      if (normalizeIranianMobile(quotePhone.value)) setInlineFieldError(quotePhone, 'phone-error', '');
+    });
+
+    [quoteName, quotePhone, quoteFields.width, quoteFields.height, quoteFields.unit,
+      quoteFields.quantity, quoteFields.location, quoteFields.installation,
+      quoteFields.design, quoteFields.message].filter(Boolean).forEach((field) => {
+      field.addEventListener('input', updateQuotePreview);
+      field.addEventListener('change', updateQuotePreview);
+    });
+
+    quotePhone.addEventListener('blur', () => {
+      const normalized = normalizeIranianMobile(quotePhone.value);
+      if (normalized) {
+        const digits = normalized.national;
+        quotePhone.value = toPersianDigits(`${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`);
+        quotePhone.setCustomValidity('');
+        quotePhone.removeAttribute('aria-invalid');
+      }
+      updateQuotePreview();
+    });
+
+    // Selecting a service card takes the visitor to the form with that service preselected.
+    $$('[data-quote-service]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const requestedService = link.getAttribute('data-quote-service') || '';
+        const optionExists = Array.from(serviceSelect.options).some((option) => option.value === requestedService);
+        if (!optionExists) return;
+        serviceSelect.value = requestedService;
+        updateServiceFields(true);
+        updateQuotePreview();
+        setQuoteStatus(`خدمت «${requestedService}» انتخاب شد. اطلاعات ضروری را تکمیل کنید.`, 'info');
+      });
+    });
+
+    if (copyQuoteButton) {
+      copyQuoteButton.addEventListener('click', async () => {
+        if (!isQuoteValid(true)) return;
+        const text = buildQuoteMessage();
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error('Clipboard API unavailable');
+          }
+          setQuoteStatus('متن سفارش کپی شد؛ هنوز برای کارن ارسال نشده است.', 'success');
+        } catch (_error) {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          helper.style.pointerEvents = 'none';
+          document.body.appendChild(helper);
+          helper.select();
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (_copyError) {
+            copied = false;
+          }
+          helper.remove();
+          setQuoteStatus(
+            copied
+              ? 'متن سفارش کپی شد؛ هنوز برای کارن ارسال نشده است.'
+              : 'کپی خودکار انجام نشد. متن پیش‌نمایش را انتخاب و دستی کپی کنید.',
+            copied ? 'success' : 'warning'
+          );
+        }
+      });
+    }
+
+    if (whatsappSendLink) {
+      whatsappSendLink.addEventListener('click', (event) => {
+        if (!isQuoteValid(true)) {
+          event.preventDefault();
+          return;
+        }
+        const message = buildQuoteMessage();
+        whatsappSendLink.href = `https://wa.me/${encodeURIComponent(whatsappNumber)}?text=${encodeURIComponent(message)}`;
+        setQuoteStatus(
+          'متن برای واتساپ آماده است. پس از باز شدن واتساپ، پیام را بررسی و دکمه ارسال را خودتان بزنید. باز شدن واتساپ به معنی ثبت یا ارسال سفارش نیست.',
+          'info'
+        );
+      });
+    }
+
+    quoteForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (isQuoteValid(true)) {
+        setQuoteStatus('برای ادامه، متن را کپی کنید یا واتساپ را باز کنید؛ هیچ اطلاعاتی از این صفحه به‌صورت خودکار ارسال یا ذخیره نمی‌شود.', 'info');
+      }
+    });
+
+    updateServiceFields(false);
+    updateQuotePreview();
+
+    // Allow service detail pages to preselect a quote service through a URL query.
+    // Example: /?service=استیکر#contact. No customer data is read or stored.
+    const requestedServiceFromUrl = new URLSearchParams(window.location.search).get('service');
+    if (requestedServiceFromUrl) {
+      const matchingOption = Array.from(serviceSelect.options).find((option) => option.value === requestedServiceFromUrl);
+      if (matchingOption) {
+        serviceSelect.value = matchingOption.value;
+        updateServiceFields(true);
+        updateQuotePreview();
+        setQuoteStatus(`خدمت «${matchingOption.value}» از صفحه خدمات انتخاب شد. اطلاعات ضروری را تکمیل کنید.`, 'info');
+      }
+    }
+  }
+
+  // Professional portfolio: data-driven, local assets only, and real-project approval gated.
+  const portfolioSection = $('#portfolio');
+  const portfolioGrid = $('#portfolio-grid');
+  const portfolioEmpty = $('#portfolio-empty');
+  const portfolioFilters = $('#portfolio-filters');
+  const portfolioCount = $('#portfolio-count');
+  const portfolioLinks = $$('[data-portfolio-link], a[href="#portfolio"]');
+  const rawPortfolioItems = Array.isArray(window.KAREN_PORTFOLIO)
+    ? window.KAREN_PORTFOLIO
+    : (Array.isArray(config.portfolioItems) ? config.portfolioItems : []);
+
+  const detailDialog = $('#portfolio-detail-dialog');
+  const detailMedia = $('#portfolio-detail-media');
+  const detailCopy = $('#portfolio-detail-copy');
+  const detailTitle = $('#portfolio-detail-title');
+  const lightboxDialog = $('#portfolio-lightbox');
+  const lightboxImage = $('#portfolio-lightbox-image');
+  const lightboxCaption = $('#portfolio-lightbox-caption');
+  const lightboxCount = $('#portfolio-lightbox-count');
+  const lightboxPrev = $('#portfolio-lightbox-prev');
+  const lightboxNext = $('#portfolio-lightbox-next');
+  const lightboxStage = $('#portfolio-lightbox-stage');
+  const swipeHint = $('#portfolio-swipe-hint');
+
+  let activeProject = null;
+  let activeImageIndex = 0;
+  let detailReturnFocus = null;
+  let lightboxReturnFocus = null;
+  let touchStartX = null;
+  let activeFilter = 'all';
+  let availablePortfolioProjects = [];
+
+  function isSafePortfolioPath(path) {
+    return typeof path === 'string' &&
+      /^assets\/portfolio\/[A-Za-z0-9._/-]+\.(?:avif|webp|png|jpe?g)$/i.test(path) &&
+      !path.includes('..') && !path.includes('\\');
+  }
+
+  function normalizeSrcset(entries) {
+    if (!Array.isArray(entries)) return '';
+    return entries
+      .filter((entry) => entry && isSafePortfolioPath(entry.src) && Number.isInteger(Number(entry.width)) && Number(entry.width) > 0)
+      .map((entry) => `${entry.src} ${Number(entry.width)}w`)
+      .join(', ');
+  }
+
+  function normalizePortfolioImage(rawImage, fallbackAlt = '') {
+    if (typeof rawImage === 'string') rawImage = { src: rawImage };
+    if (!rawImage || typeof rawImage !== 'object' || !isSafePortfolioPath(rawImage.src)) return null;
+    const image = {
+      src: rawImage.src,
+      alt: typeof rawImage.alt === 'string' && rawImage.alt.trim() ? rawImage.alt.trim() : fallbackAlt,
+      caption: typeof rawImage.caption === 'string' ? rawImage.caption.trim() : '',
+      width: Number.isInteger(Number(rawImage.width)) && Number(rawImage.width) > 0 ? Number(rawImage.width) : 1200,
+      height: Number.isInteger(Number(rawImage.height)) && Number(rawImage.height) > 0 ? Number(rawImage.height) : 900,
+      avif: isSafePortfolioPath(rawImage.avif) ? rawImage.avif : '',
+      srcset: normalizeSrcset(rawImage.srcset),
+      avifSrcset: normalizeSrcset(rawImage.avifSrcset)
+    };
+    return image;
+  }
+
+  function normalizePortfolioProject(rawProject) {
+    if (!rawProject || typeof rawProject !== 'object') return null;
+    if (rawProject.isRealProject !== true || rawProject.permissionToPublish !== true ||
+        rawProject.privacyReviewed !== true || rawProject.published !== true) return null;
+    const title = typeof rawProject.title === 'string' ? rawProject.title.trim() : '';
+    const id = typeof rawProject.id === 'string' ? rawProject.id.trim() : '';
+    if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return null;
+
+    const serviceType = typeof rawProject.serviceType === 'string' ? rawProject.serviceType.trim() : '';
+    const rawImages = Array.isArray(rawProject.images) ? rawProject.images : [];
+    const images = rawImages.map((image) => normalizePortfolioImage(image, title)).filter(Boolean);
+    const cover = normalizePortfolioImage(rawProject.cover || rawProject.image || images[0], title);
+    if (!cover) return null;
+
+    const before = rawProject.beforeAfter && normalizePortfolioImage(rawProject.beforeAfter.before, `${title}؛ پیش از اجرا`);
+    const after = rawProject.beforeAfter && normalizePortfolioImage(rawProject.beforeAfter.after, `${title}؛ پس از اجرا`);
+    const beforeAfter = before && after ? { before, after } : null;
+    const galleryImages = [];
+    [cover, ...images, ...(beforeAfter ? [before, after] : [])].forEach((image) => {
+      if (image && !galleryImages.some((existing) => existing.src === image.src)) galleryImages.push(image);
+    });
+
+    return {
+      id,
+      title,
+      serviceType,
+      materials: Array.isArray(rawProject.materials) ? rawProject.materials.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim()) : [],
+      description: typeof rawProject.description === 'string' ? rawProject.description.trim() : '',
+      location: typeof rawProject.location === 'string' ? rawProject.location.trim() : '',
+      executionDetails: Array.isArray(rawProject.executionDetails) ? rawProject.executionDetails.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim()) : [],
+      cover,
+      galleryImages,
+      beforeAfter
+    };
+  }
+
+  function makePortfolioPicture(imageData, options = {}) {
+    const picture = document.createElement('picture');
+    if (imageData.avif || imageData.avifSrcset) {
+      const source = document.createElement('source');
+      source.type = 'image/avif';
+      if (imageData.avifSrcset) source.srcset = imageData.avifSrcset;
+      else source.srcset = imageData.avif;
+      picture.appendChild(source);
+    }
+    const image = document.createElement('img');
+    image.src = imageData.src;
+    if (imageData.srcset) image.srcset = imageData.srcset;
+    image.sizes = options.sizes || '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 360px';
+    image.alt = imageData.alt || '';
+    image.width = imageData.width;
+    image.height = imageData.height;
+    image.loading = options.loading || 'lazy';
+    image.decoding = 'async';
+    if (options.fetchPriority) image.fetchPriority = options.fetchPriority;
+    picture.appendChild(image);
+    return { picture, image };
+  }
+
+  function addPortfolioMeta(container, label, value) {
+    if (!value || (Array.isArray(value) && !value.length)) return;
+    const row = document.createElement('div');
+    row.className = 'portfolio-meta-item';
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const description = document.createElement('dd');
+    description.textContent = Array.isArray(value) ? value.join('، ') : value;
+    row.append(term, description);
+    container.appendChild(row);
+  }
+
+  function closeDialog(dialog) {
+    if (dialog && dialog.open && typeof dialog.close === 'function') dialog.close();
+    else if (dialog) dialog.removeAttribute('open');
+  }
+
+  function openPortfolioDialog(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  function renderPortfolioCard(project) {
+    const card = document.createElement('article');
+    card.className = 'portfolio-card';
+    card.dataset.projectId = project.id;
+    card.dataset.service = project.serviceType;
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'portfolio-card-trigger';
+    trigger.setAttribute('aria-label', `مشاهده جزئیات پروژه ${project.title}`);
+
+    const media = document.createElement('span');
+    media.className = 'portfolio-card-media';
+    const rendered = makePortfolioPicture(project.cover);
+    rendered.picture.classList.add('portfolio-card-picture');
+    rendered.image.classList.add('portfolio-card-image');
+    let fallbackIndex = project.galleryImages.findIndex((image) => image.src === project.cover.src);
+    rendered.image.addEventListener('error', () => {
+      rendered.picture.querySelectorAll('source').forEach((source) => source.remove());
+      fallbackIndex += 1;
+      if (fallbackIndex < project.galleryImages.length) {
+        project.cover = project.galleryImages[fallbackIndex];
+        rendered.image.srcset = '';
+        rendered.image.src = project.cover.src;
+        rendered.image.alt = project.cover.alt || project.title;
+      } else {
+        card.remove();
+        availablePortfolioProjects = availablePortfolioProjects.filter((candidate) => candidate.id !== project.id);
+        renderPortfolioFilters(availablePortfolioProjects);
+        syncPortfolioVisibility();
+      }
+    });
+    media.appendChild(rendered.picture);
+    const openLabel = document.createElement('span');
+    openLabel.className = 'portfolio-open-label';
+    openLabel.textContent = 'مشاهده پروژه';
+    media.appendChild(openLabel);
+
+    const details = document.createElement('span');
+    details.className = 'portfolio-card-details';
+    const title = document.createElement('span');
+    title.className = 'portfolio-card-title';
+    title.textContent = project.title;
+    details.appendChild(title);
+    if (project.serviceType) {
+      const category = document.createElement('span');
+      category.className = 'portfolio-category';
+      category.textContent = project.serviceType;
+      details.appendChild(category);
+    }
+    if (project.description) {
+      const description = document.createElement('span');
+      description.className = 'portfolio-card-description';
+      description.textContent = project.description;
+      details.appendChild(description);
+    }
+    trigger.append(media, details);
+    trigger.addEventListener('click', () => openProjectDetails(project, trigger));
+    card.appendChild(trigger);
+    portfolioGrid.appendChild(card);
+  }
+
+  function renderProjectDetails(project) {
+    if (!detailMedia || !detailCopy || !detailTitle) return;
+    detailMedia.replaceChildren();
+    detailCopy.replaceChildren();
+    detailTitle.textContent = project.title;
+    detailCopy.appendChild(detailTitle);
+
+    const gallery = document.createElement('div');
+    gallery.className = 'portfolio-detail-gallery';
+    const mainButton = document.createElement('button');
+    mainButton.type = 'button';
+    mainButton.className = 'portfolio-detail-main-image';
+    mainButton.setAttribute('aria-label', 'نمایش تصویر بزرگ');
+    const mainRendered = makePortfolioPicture(project.cover, { loading: 'eager', sizes: '(max-width: 700px) 92vw, 50vw' });
+    mainRendered.image.classList.add('portfolio-detail-main-img');
+    mainButton.appendChild(mainRendered.picture);
+    mainButton.addEventListener('click', () => openPortfolioLightbox(project, project.galleryImages.findIndex((image) => image.src === project.cover.src), mainButton));
+    mainRendered.image.addEventListener('error', () => mainButton.remove());
+    gallery.appendChild(mainButton);
+
+    if (project.galleryImages.length > 1) {
+      const thumbs = document.createElement('div');
+      thumbs.className = 'portfolio-detail-thumbs';
+      project.galleryImages.forEach((imageData, index) => {
+        if (imageData.src === project.cover.src) return;
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'portfolio-detail-thumb';
+        thumb.setAttribute('aria-label', `نمایش تصویر ${toPersianDigits(index + 1)}`);
+        const rendered = makePortfolioPicture(imageData, { sizes: '110px' });
+        rendered.image.alt = imageData.alt || project.title;
+        rendered.image.addEventListener('error', () => {
+          thumb.remove();
+          project.galleryImages = project.galleryImages.filter((candidate) => candidate.src !== imageData.src);
+        }, { once: true });
+        thumb.appendChild(rendered.picture);
+        thumb.addEventListener('click', () => openPortfolioLightbox(project, project.galleryImages.findIndex((candidate) => candidate.src === imageData.src), thumb));
+        thumbs.appendChild(thumb);
+      });
+      gallery.appendChild(thumbs);
+    }
+    detailMedia.appendChild(gallery);
+
+    const meta = document.createElement('dl');
+    meta.className = 'portfolio-meta-list';
+    addPortfolioMeta(meta, 'نوع خدمت', project.serviceType);
+    addPortfolioMeta(meta, 'متریال', project.materials);
+    addPortfolioMeta(meta, 'محدوده اجرا', project.location);
+    if (meta.children.length) detailCopy.appendChild(meta);
+
+    if (project.description) {
+      const description = document.createElement('p');
+      description.className = 'portfolio-detail-description';
+      description.textContent = project.description;
+      detailCopy.appendChild(description);
+    }
+
+    if (project.executionDetails.length) {
+      const heading = document.createElement('h4');
+      heading.className = 'portfolio-detail-subheading';
+      heading.textContent = 'جزئیات اجرا';
+      const list = document.createElement('ul');
+      list.className = 'portfolio-execution-list';
+      project.executionDetails.forEach((detail) => {
+        const item = document.createElement('li');
+        item.textContent = detail;
+        list.appendChild(item);
+      });
+      detailCopy.append(heading, list);
+    }
+
+    if (project.beforeAfter) {
+      const compare = document.createElement('section');
+      compare.className = 'portfolio-before-after';
+      const compareHeading = document.createElement('h4');
+      compareHeading.textContent = 'مقایسه قبل و بعد اجرا';
+      const frame = document.createElement('div');
+      frame.className = 'portfolio-compare-frame';
+      frame.style.setProperty('--compare-split', '50%');
+      const beforeImage = makePortfolioPicture(project.beforeAfter.before, { loading: 'lazy', sizes: '(max-width: 700px) 92vw, 42vw' });
+      const afterImage = makePortfolioPicture(project.beforeAfter.after, { loading: 'lazy', sizes: '(max-width: 700px) 92vw, 42vw' });
+      beforeImage.image.classList.add('portfolio-compare-before');
+      afterImage.picture.classList.add('portfolio-compare-after-wrap');
+      afterImage.image.classList.add('portfolio-compare-after');
+      const compareRange = document.createElement('input');
+      compareRange.type = 'range';
+      compareRange.min = '0';
+      compareRange.max = '100';
+      compareRange.value = '50';
+      compareRange.step = '1';
+      compareRange.dir = 'ltr';
+      compareRange.className = 'portfolio-compare-range';
+      compareRange.setAttribute('aria-label', 'میزان نمایش تصویر بعد از اجرا');
+      compareRange.addEventListener('input', () => frame.style.setProperty('--compare-split', `${compareRange.value}%`));
+      const beforeLabel = document.createElement('span');
+      beforeLabel.className = 'portfolio-compare-label portfolio-compare-label-before';
+      beforeLabel.textContent = 'قبل';
+      const afterLabel = document.createElement('span');
+      afterLabel.className = 'portfolio-compare-label portfolio-compare-label-after';
+      afterLabel.textContent = 'بعد';
+      frame.append(beforeImage.picture, afterImage.picture, beforeLabel, afterLabel, compareRange);
+      const hideIfBroken = () => { compare.hidden = true; };
+      beforeImage.image.addEventListener('error', hideIfBroken, { once: true });
+      afterImage.image.addEventListener('error', hideIfBroken, { once: true });
+      compare.append(compareHeading, frame);
+      detailCopy.appendChild(compare);
+    }
+
+    const serviceOptionExists = serviceSelect && project.serviceType &&
+      Array.from(serviceSelect.options).some((option) => option.value === project.serviceType);
+    if (serviceOptionExists) {
+      const orderButton = document.createElement('button');
+      orderButton.type = 'button';
+      orderButton.className = 'button button-primary portfolio-order-button';
+      orderButton.textContent = 'سفارش مشابه این پروژه';
+      orderButton.addEventListener('click', () => {
+        serviceSelect.value = project.serviceType;
+        if (quoteFields.message) {
+          const projectNote = `درخواست مشابه پروژه «${project.title}»`;
+          const currentMessage = cleanLine(quoteFields.message.value);
+          if (!currentMessage.includes(projectNote)) {
+            quoteFields.message.value = currentMessage ? `${currentMessage}\n${projectNote}` : projectNote;
+          }
+        }
+        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        updateQuotePreview();
+        closeDialog(detailDialog);
+        const contactSection = $('#contact');
+        if (contactSection) contactSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        serviceSelect.focus({ preventScroll: true });
+      });
+      detailCopy.appendChild(orderButton);
+    }
+  }
+
+  function openProjectDetails(project, trigger) {
+    activeProject = project;
+    detailReturnFocus = trigger || null;
+    renderProjectDetails(project);
+    openPortfolioDialog(detailDialog);
+  }
+
+  function renderLightboxImage() {
+    if (!activeProject || !activeProject.galleryImages.length || !lightboxImage) return;
+    const imageData = activeProject.galleryImages[activeImageIndex];
+    lightboxImage.onerror = () => {
+      activeProject.galleryImages.splice(activeImageIndex, 1);
+      if (!activeProject.galleryImages.length) {
+        closeDialog(lightboxDialog);
+        return;
+      }
+      activeImageIndex = Math.min(activeImageIndex, activeProject.galleryImages.length - 1);
+      renderLightboxImage();
+    };
+    lightboxImage.src = imageData.src;
+    lightboxImage.alt = imageData.alt || activeProject.title;
+    lightboxImage.width = imageData.width;
+    lightboxImage.height = imageData.height;
+    lightboxCaption.textContent = imageData.caption || imageData.alt || activeProject.title;
+    lightboxCount.textContent = `${toPersianDigits(activeImageIndex + 1)} از ${toPersianDigits(activeProject.galleryImages.length)}`;
+    const multiple = activeProject.galleryImages.length > 1;
+    lightboxPrev.hidden = !multiple;
+    lightboxNext.hidden = !multiple;
+    if (swipeHint) swipeHint.hidden = !multiple;
+  }
+
+  function openPortfolioLightbox(project, index, returnFocus) {
+    if (!project || !project.galleryImages.length) return;
+    activeProject = project;
+    activeImageIndex = Math.max(0, Math.min(index, project.galleryImages.length - 1));
+    lightboxReturnFocus = returnFocus || null;
+    renderLightboxImage();
+    openPortfolioDialog(lightboxDialog);
+  }
+
+  function moveLightbox(direction) {
+    if (!activeProject || activeProject.galleryImages.length < 2) return;
+    const count = activeProject.galleryImages.length;
+    activeImageIndex = (activeImageIndex + direction + count) % count;
+    renderLightboxImage();
+  }
+
+  function renderPortfolioFilters(projects) {
+    if (!portfolioFilters) return;
+    const categories = [...new Set(projects.map((project) => project.serviceType).filter(Boolean))];
+    const filterNoLongerExists = activeFilter !== 'all' && !categories.includes(activeFilter);
+    if (filterNoLongerExists) activeFilter = 'all';
+    const shouldShow = projects.length >= 4 && categories.length >= 2;
+    portfolioFilters.replaceChildren();
+    portfolioFilters.hidden = !shouldShow;
+    if (!shouldShow || filterNoLongerExists) {
+      activeFilter = 'all';
+      $$('.portfolio-card', portfolioGrid).forEach((card) => { card.hidden = false; });
+    }
+    if (!shouldShow) return;
+    const options = [{ value: 'all', label: 'همه پروژه‌ها' }, ...categories.map((category) => ({ value: category, label: category }))];
+    options.forEach((option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'portfolio-filter-button';
+      button.dataset.filter = option.value;
+      button.textContent = option.label;
+      button.setAttribute('aria-pressed', String(activeFilter === option.value));
+      button.addEventListener('click', () => {
+        activeFilter = option.value;
+        $$('.portfolio-filter-button', portfolioFilters).forEach((filterButton) => {
+          filterButton.setAttribute('aria-pressed', String(filterButton.dataset.filter === activeFilter));
+        });
+        $$('.portfolio-card', portfolioGrid).forEach((card) => {
+          card.hidden = activeFilter !== 'all' && card.dataset.service !== activeFilter;
+        });
+        updatePortfolioCount();
+      });
+      portfolioFilters.appendChild(button);
     });
   }
 
-  // Render only real, supplied project photos. Never invent portfolio work.
-  const portfolioGrid = document.querySelector('#portfolio-grid');
-  const portfolioEmpty = document.querySelector('#portfolio-empty');
-  const portfolioItems = Array.isArray(config.portfolioItems) ? config.portfolioItems : [];
+  function updatePortfolioCount() {
+    if (!portfolioCount || !portfolioGrid) return;
+    const cards = $$('.portfolio-card', portfolioGrid);
+    const visible = cards.filter((card) => !card.hidden);
+    portfolioCount.hidden = cards.length === 0;
+    portfolioCount.textContent = `${toPersianDigits(visible.length)} پروژه`;
+  }
 
-  if (portfolioGrid && portfolioEmpty) {
-    const validItems = portfolioItems.filter((item) => item && item.title && item.image);
-    if (validItems.length) {
-      portfolioEmpty.hidden = true;
-      validItems.forEach((item) => {
-        const card = document.createElement('article');
-        card.className = 'portfolio-card';
+  function syncPortfolioVisibility() {
+    if (!portfolioGrid || !portfolioSection) return;
+    const cards = $$('.portfolio-card', portfolioGrid);
+    const hasCards = cards.length > 0;
+    portfolioSection.hidden = !hasCards;
+    portfolioLinks.forEach((link) => { link.hidden = !hasCards; });
+    if (portfolioEmpty) portfolioEmpty.hidden = true;
+    if (!hasCards && portfolioFilters) portfolioFilters.hidden = true;
+    updatePortfolioCount();
+  }
 
-        const imageLink = document.createElement('a');
-        imageLink.className = 'portfolio-photo';
-        imageLink.href = item.image;
-        imageLink.target = '_blank';
-        imageLink.rel = 'noopener noreferrer';
-        imageLink.setAttribute('aria-label', `نمایش تصویر ${item.title}`);
+  if (portfolioGrid && portfolioSection) {
+    const validProjects = rawPortfolioItems.map(normalizePortfolioProject).filter(Boolean);
+    availablePortfolioProjects = validProjects.slice();
+    validProjects.forEach(renderPortfolioCard);
+    renderPortfolioFilters(availablePortfolioProjects);
+    syncPortfolioVisibility();
 
-        const image = document.createElement('img');
-        image.src = item.image;
-        image.alt = item.alt || item.title;
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        imageLink.appendChild(image);
-
-        const details = document.createElement('div');
-        details.className = 'portfolio-card-details';
-        const title = document.createElement('h3');
-        title.textContent = item.title;
-        details.appendChild(title);
-
-        if (item.category) {
-          const category = document.createElement('span');
-          category.className = 'portfolio-category';
-          category.textContent = item.category;
-          details.appendChild(category);
-        }
-        if (item.description) {
-          const description = document.createElement('p');
-          description.textContent = item.description;
-          details.appendChild(description);
-        }
-        card.append(imageLink, details);
-        portfolioGrid.appendChild(card);
+    if (detailDialog) {
+      $$('[data-close-portfolio-detail]', detailDialog).forEach((button) => button.addEventListener('click', () => closeDialog(detailDialog)));
+      detailDialog.addEventListener('click', (event) => { if (event.target === detailDialog) closeDialog(detailDialog); });
+      detailDialog.addEventListener('close', () => {
+        if (detailReturnFocus && document.contains(detailReturnFocus)) detailReturnFocus.focus();
       });
+    }
+
+    if (lightboxDialog) {
+      $$('[data-close-portfolio-lightbox]', lightboxDialog).forEach((button) => button.addEventListener('click', () => closeDialog(lightboxDialog)));
+      lightboxDialog.addEventListener('click', (event) => { if (event.target === lightboxDialog) closeDialog(lightboxDialog); });
+      lightboxDialog.addEventListener('close', () => {
+        if (lightboxReturnFocus && document.contains(lightboxReturnFocus)) lightboxReturnFocus.focus();
+      });
+      if (lightboxPrev) lightboxPrev.addEventListener('click', () => moveLightbox(-1));
+      if (lightboxNext) lightboxNext.addEventListener('click', () => moveLightbox(1));
+      document.addEventListener('keydown', (event) => {
+        if (!lightboxDialog.open) return;
+        if (event.key === 'ArrowLeft') { event.preventDefault(); moveLightbox(-1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); moveLightbox(1); }
+      });
+      if (lightboxStage) {
+        lightboxStage.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'touch') touchStartX = event.clientX;
+        });
+        lightboxStage.addEventListener('pointerup', (event) => {
+          if (touchStartX === null || event.pointerType !== 'touch') return;
+          const delta = event.clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(delta) > 48) moveLightbox(delta < 0 ? 1 : -1);
+        });
+        lightboxStage.addEventListener('pointercancel', () => { touchStartX = null; });
+      }
     }
   }
 

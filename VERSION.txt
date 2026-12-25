@@ -1,6 +1,8 @@
 KAREN Website
-Version: 5.0
-Base: V4
-Scope: Responsive typography and complete UI design-system refinement
-Architecture: Static HTML/CSS/JavaScript
-Deployment target: Existing GitHub Pages repository, main branch, /(root)
+Version: 7.0
+Release: Technical SEO Foundation — Sticker Service Page Preview
+Base: V6.1 source package
+Architecture: HTML + CSS + Vanilla JavaScript + GitHub Pages
+New service URL: /services/sticker-printing-installation/
+Service page index status: noindex pending owner approval
+Additional service pages: not created pending approval

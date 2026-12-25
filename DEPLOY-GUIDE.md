@@ -1,55 +1,62 @@
-# Deploy KAREN V5 to the existing GitHub Pages site
+# راهنمای انتشار KAREN V7.0 Preview روی GitHub Pages
 
-This is an update to the existing V4 repository. Do not create a new repository and do not change the GitHub Pages source settings.
+## انتشار بسته برای بازبینی
 
-## A. Download and extract
+1. فایل ZIP نسخه V7.0 را دانلود و Extract All کنید.
+2. وارد پوشه استخراج‌شده شوید.
+3. تمام محتویات داخل آن را انتخاب کنید؛ خود پوشه والد را انتخاب نکنید.
+4. مخزن `Eddy-sri/karen-website` را در GitHub باز کنید.
+5. شاخه `main` را باز کنید و از **Add file → Upload files** استفاده کنید.
+6. فایل‌ها را در ریشه مخزن قرار دهید و نسخه‌های جدید را جایگزین کنید.
+7. Commit با پیام `Deploy KAREN V7.0 — Sticker Service SEO Preview` ثبت کنید.
+8. در **Settings → Pages** بررسی کنید Source روی `Deploy from a branch`، Branch روی `main` و Folder روی `/(root)` باشد.
+9. پس از انتشار، این دو URL را باز کنید:
+   - `https://eddy-sri.github.io/karen-website/`
+   - `https://eddy-sri.github.io/karen-website/services/sticker-printing-installation/`
 
-1. Download `karen-website-v5.zip`.
-2. Right-click it and choose **Extract All**.
-3. Open the extracted `karen-website-v5` folder.
-4. Select the contents inside that folder, not the parent folder itself.
+## وضعیت ایندکس پیش از تأیید
 
-## B. Upload to the existing repository
+صفحه استیکر در این بسته `noindex,follow` دارد و عمداً در `sitemap.xml` قرار نگرفته است. این کار برای بازبینی متن و ادعاهای فنی است. انتشار فایل‌ها برای بازبینی ممکن است؛ اما صفحه تا تأیید مالک نباید وارد نتایج جستجو شود.
 
-1. Open: https://github.com/Eddy-sri/karen-website
-2. Confirm the branch selector shows `main`.
-3. Choose **Add file → Upload files**.
-4. Drag the selected V5 contents into the upload area.
-5. Check that the root upload includes `index.html`, `styles.css`, `design-system.css`, `script.js`, `config.js`, and `assets/`.
-6. In particular, check that `assets/fonts/` contains all four `.woff2` files and the font license.
-7. If GitHub shows a conflict for a file with the same path, stop and use GitHub's replace/edit flow for that file; do not rename the file or place the whole V5 folder inside the repository.
-8. Commit message: `Deploy KAREN Website V5 — typography system`.
-9. Commit directly to `main`.
+## پس از تأیید مالک
 
-## C. Verify GitHub Pages
+1. فایل `services/sticker-printing-installation/index.html` را باز کنید.
+2. متای زیر را پیدا کنید:
 
-1. Open https://github.com/Eddy-sri/karen-website/settings/pages
-2. Keep Source as `Deploy from a branch`.
-3. Keep Branch as `main` and folder as `/(root)`.
-4. Wait for the Pages deployment to finish.
-5. Open https://eddy-sri.github.io/karen-website/.
-6. Hard-refresh with `Ctrl + Shift + R`; if the old font remains cached, open a private/incognito window.
+   `<meta name="robots" content="noindex,follow,max-image-preview:large">`
 
-## D. What to check on the live site
+3. آن را به این مقدار تغییر دهید:
 
-- Persian text is still right-to-left.
-- Text is visibly more consistent and readable; body copy and form controls should no longer look tiny.
-- Header navigation and buttons remain readable on mobile.
-- Service cards stack cleanly on narrow screens.
-- Phone display is `۰۹۱۲ ۰۸۶ ۳۷۷۱`.
-- Call and WhatsApp links work.
-- The browser tab shows the KAREN favicon.
-- Form submission opens WhatsApp with a prepared message.
+   `<meta name="robots" content="index,follow,max-image-preview:large">`
 
-## E. If the font does not load
+4. URL زیر را به `sitemap.xml` اضافه کنید:
 
-Check that these paths exist in the repository with the exact spelling:
+   `https://eddy-sri.github.io/karen-website/services/sticker-printing-installation/`
 
-```text
-assets/fonts/noto-sans-arabic-400.woff2
-assets/fonts/noto-sans-arabic-500.woff2
-assets/fonts/noto-sans-arabic-600.woff2
-assets/fonts/noto-sans-arabic-700.woff2
-```
+5. Commit جدید ثبت کنید.
+6. در Google Search Console، property از نوع URL-prefix برای `https://eddy-sri.github.io/karen-website/` را تأیید کنید.
+7. Sitemap را با URL زیر ارسال کنید:
 
-Also confirm that `index.html` loads `design-system.css` after `styles.css`.
+   `https://eddy-sri.github.io/karen-website/sitemap.xml`
+
+8. از URL Inspection برای صفحه استیکر استفاده کنید و پس از قابل‌دسترسی‌شدن صفحه، درخواست ایندکس بدهید.
+
+ارسال sitemap یا درخواست ایندکس، تضمین نمی‌کند که گوگل صفحه را فوراً یا حتماً ایندکس کند.
+
+## robots.txt در GitHub Project Pages
+
+فایل robots.txt استاندارد در ریشه origin قرار می‌گیرد. برای سایت پروژه‌ای با آدرس `https://eddy-sri.github.io/karen-website/`، فایل `robots.txt` داخل repository در مسیر `/karen-website/robots.txt` قرار می‌گیرد و جایگزین `https://eddy-sri.github.io/robots.txt` نیست. بنابراین این بسته robots.txt گمراه‌کننده‌ای اضافه نمی‌کند. اگر دامنه اختصاصی متصل شد، وضعیت robots.txt دوباره بررسی شود.
+
+## تست پس از انتشار
+
+- صفحه اصلی و صفحه استیکر در دسکتاپ و موبایل باز شوند.
+- روی CTA صفحه استیکر کلیک شود؛ فرم باید در صفحه اصلی با «استیکر» از قبل انتخاب‌شده باز شود.
+- شماره تماس و واتساپ بررسی شوند.
+- View Source برای canonical، meta robots، OG و JSON-LD بررسی شود.
+- آدرس صفحه باید 200 و یک مسیر ناموجود باید 404 واقعی برگرداند.
+- Rich Results Test / Schema Markup Validator و social preview debugger اجرا شوند.
+- Lighthouse روی موبایل و دسکتاپ اجرا شود.
+
+## بازگشت به نسخه قبل
+
+در GitHub از تب Commits، Commit پیشین را Revert کنید یا فایل‌های نسخه قبلی V6.1 را دوباره در ریشه آپلود و Commit کنید. پیش از بازگشت، Commit فعلی را نگه دارید.

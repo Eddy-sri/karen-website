@@ -1,14 +1,14 @@
 /*
-  KAREN website settings
-  WhatsApp number: international format, digits only.
-  Phone number: E.164 format for tel: links.
+  KAREN website settings.
+  These public contact values are used to create contact and WhatsApp links.
+  The quote form is client-side only: no backend, database or browser storage.
 */
 window.KAREN_CONFIG = {
   whatsappNumber: "989120863771",
   phoneInternational: "+989120863771",
   phoneDisplay: "۰۹۱۲ ۰۸۶ ۳۷۷۱",
-  // Add real completed projects here after placing photos in assets/portfolio/.
-  // Example: { title: "اجرای پلکسی فروشگاهی", category: "پلکسی", image: "assets/portfolio/plexi-01.jpg", alt: "اجرای پلکسی در یک فروشگاه" }
+  // Legacy fallback only. Edit assets/data/portfolio.js to manage portfolio projects.
   portfolioItems: [],
-  city: "تهران"
+  city: "تهران",
+  siteUrl: "https://eddy-sri.github.io/karen-website/"
 };
